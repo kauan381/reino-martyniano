@@ -171,20 +171,5 @@
     "tipo": "Decreto Real",
     "estado": "sancionado",
     "publicado_em": "2026-11-03T16:10:05"
-  },
-  {
-    "designador": "DR.26.2026",
-    "titulo": "DECRETO REAL Nº 26/2026",
-    "ementa": "Dispõe sobre [ementa do ato] e dá outras providências.",
-    "data": "17/12/2026",
-    "sha256": "c44f66431d4d6bfac9c7c7c5f45467d3116905580807b7dda2c6156b83b2285c",
-    "pagina": "DR.26.2026.html",
-    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.26.2026.md",
-    "preparado_em": "2026-12-17T17:06:33",
-    "publicado": true,
-    "categoria": "Decretos Reais",
-    "nome": "Decreto Real n.º 26/2026",
-    "ano": "2026",
-    "assinatura_numero": "13/2026"
   }
 ]
