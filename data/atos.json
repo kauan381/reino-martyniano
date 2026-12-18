@@ -186,5 +186,22 @@
     "nome": "Decreto Real N.º 27/2026",
     "ano": "2026",
     "template": "atos/DR.26.2026.html"
+  },
+  {
+    "designador": "DR.27.2026",
+    "titulo": "DECRETO REAL Nº 27/2026",
+    "ementa": "Dispõe sobre a consolidação definitiva do nome dinástico, da assinatura oficial e da forma de designação de Sua Majestade Real para todos os efeitos legais, diplomáticos e documentais do Reino Martyniano, e dá outras providências.",
+    "data": "17/12/2026",
+    "sha256": "5139b064c4813d081c024aa4e8226a79c0cb12716b8ea2351a25b49fe9f281be",
+    "pagina": "DR.27.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.27.2026.md",
+    "preparado_em": "2026-12-17T23:54:25",
+    "publicado": true,
+    "categoria": "Decretos Reais",
+    "nome": "Decreto Real n.º 27/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-17T23:54:25",
+    "assinatura_numero": "17/2026"
   }
 ]
