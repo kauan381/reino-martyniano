@@ -173,17 +173,18 @@
     "publicado_em": "2026-11-03T16:10:05"
   },
   {
-    "designador": "DR.27.2026",
-    "titulo": "DECRETO REAL N.º 27/2026",
+    "designador": "DR.26.2026",
+    "titulo": "DECRETO REAL N.º 26/2026",
     "ementa": "Institui o Comissariado Real para Crises e Defesa Civil (CRCDC) e dá outras providências.",
     "data": "17/12/2026",
     "sha256": "5b47af144e10c1ff47c43fa130518fa1a6fc8f938787bdcb2ce72523ecb09f4d",
-    "pagina": "DR.27.2026.html",
+    "pagina": "DR.26.2026.html",
     "fonte": "/home/usuario/Projetos/caixa-vermelha/minutas/decreto_27_2026.md",
     "preparado_em": "2026-12-17T23:30:27",
-    "publicado": false,
+    "publicado": true,
     "categoria": "Decretos Reais",
     "nome": "Decreto Real N.º 27/2026",
-    "ano": "2026"
+    "ano": "2026",
+    "template": "atos/DR.26.2026.html"
   }
 ]
