@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ATO LEGISLATIVO Nº 08/2026 — Diário Oficial do Reino Martyniano</title>
+<style>
+  /* ══ AS FONTES DO PADRÃO DOCUMENTAL (servidas localmente, sem CDN) ══ */
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond.ttf') format('truetype');
+    font-weight:400 700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond-Italic.ttf') format('truetype');
+    font-weight:400 700; font-style:italic; font-display:swap;
+  }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('/static/fontes/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight:400 900; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    /* PADRÃO DOCUMENTAL DO REINO MARTYNIANO — v2.0 (19/10/2026) */
+    --papel:#ffffff;
+    --tinta:#1c1a18;
+    --ouro:#b08d42;
+    --ouro-escuro:#8a6a1e;
+    --azul:#10213a;
+    --marrom:#4a3d28;
+    --carvao:#2a2116;
+    --cinza-assinatura:#6b5a3e;
+    --cinza-pagina:#8a7a5c;
+
+    --site-fundo:#070d1c;
+    --site-texto:#f0f4fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--site-fundo);color:var(--site-texto);
+       font-family:'EB Garamond',Georgia,serif;padding:0 0 70px}
+
+  /* ── A FOLHA DO ATO ─────────────────────────────────────── */
+  .folha-ato{
+    max-width:880px;
+    margin:44px auto 0;
+    background:var(--papel);
+    border-radius:3px;
+    box-shadow:0 3px 26px rgba(0,0,0,.35);
+    padding:56px 68px 64px;
+    color:var(--tinta);
+    hyphens:none;
+    -webkit-hyphens:none;
+    text-align:left;
+  }
+  .folha-ato .filete{
+    height:1px;
+    background:var(--ouro);
+    opacity:.55;
+    margin:0 auto 34px;
+    max-width:760px;
+  }
+
+  /* ── CABEÇA DO ATO ──────────────────────────────────────── */
+  .cabeca-ato{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  /* brasão sem quadro, no alto, centralizado */
+  .cabeca-ato .brasao-ato{
+    width:118px; height:104px;
+    object-fit:contain;
+    display:block; margin:0 auto 22px;
+  }
+  /* país em versaletes espaçados */
+  .cabeca-ato .pais{
+    font-size:13px; font-weight:700;
+    letter-spacing:5px; text-transform:uppercase;
+    color:var(--azul); margin:0 0 12px;
+  }
+  /* tipo de ato em Playfair */
+  .cabeca-ato .tipo-ato{
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700; line-height:1.15;
+    color:var(--azul); margin:0 0 6px;
+    letter-spacing:1px;
+  }
+  /* número em ouro */
+  .cabeca-ato .numero-ato{
+    font-size:13px; font-weight:700;
+    letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--ouro-escuro); margin:0 0 34px;
+  }
+  /* ementa centralizada (regular, como no PDF) */
+  .cabeca-ato .ementa{
+    font-size:15px; line-height:1.65;
+    color:var(--carvao); margin:0 auto; max-width:640px;
+  }
+
+  /* ── BLOCO DE APROVAÇÃO (opcional) ──────────────────────── */
+  .aprovacao{
+    margin:0 0 38px;
+    border-top:1px solid var(--ouro);
+    border-bottom:1px solid var(--ouro);
+  }
+  .aprovacao-linha{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:10px 4px; font-size:13.5px; line-height:1.5;
+  }
+  .aprovacao-linha .casa{color:var(--marrom)}
+  .aprovacao-linha .data{color:var(--azul); font-weight:700; letter-spacing:.4px}
+
+  /* ── CORPO ──────────────────────────────────────────────── */
+  .corpo-ato p{
+    font-size:15.5px; line-height:1.9;
+    margin:0 0 16px;
+    text-align:left;
+    hyphens:none;
+    -webkit-hyphens:none;
+  }
+  /* proclamação ("P R O M U L G A M O S :") */
+  .corpo-ato p.proclamacao{
+    margin:6px 0 16px;
+    font-weight:700;
+  }
+  /* fecho ("Registre-se..." / "O Rei o deseja.") */
+  .corpo-ato p.fecho{
+    text-align:center;
+    font-weight:700;
+    margin:22px 0 0;
+  }
+  /* incisos (I, II, III...) — recuados, como no PDF */
+  .corpo-ato p.inciso{
+    padding-left:32px;
+    margin:0 0 8px;
+  }
+  /* parágrafos (§ 1°, Parágrafo único) — recuados */
+  .corpo-ato p.paragrafo{
+    padding-left:20px;
+  }
+  /* títulos — TÍTULO I, II... */
+  .corpo-ato h2{
+    font-family:'Playfair Display',serif;
+    font-size:18px; font-weight:700; color:var(--ouro-escuro);
+    text-align:center; letter-spacing:.5px;
+    margin:40px 0 16px; line-height:1.35;
+  }
+  /* capítulos — CAPÍTULO I, II... */
+  .corpo-ato h3{
+    font-size:13px; font-weight:700; letter-spacing:1.8px;
+    text-transform:uppercase; color:var(--marrom);
+    margin:28px 0 12px; text-align:center; line-height:1.45;
+  }
+  /* número de artigo em destaque */
+  .corpo-ato p > strong:first-child{color:var(--carvao)}
+  .corpo-ato strong{color:var(--carvao)}
+  .corpo-ato hr{
+    border:0; border-top:1px solid var(--ouro);
+    opacity:.4; margin:34px 0;
+  }
+  /* tabela do anexo (relação de atos recepcionados) */
+  .corpo-ato table.anexo-tabela{
+    width:100%; border-collapse:collapse; margin:6px 0 22px;
+    font-size:12.5px; line-height:1.55; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th,
+  .corpo-ato table.anexo-tabela td{
+    border:1px solid var(--ouro); padding:6px 8px; vertical-align:top; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th{
+    background:#faf6ec; color:var(--ouro-escuro); font-weight:700;
+    letter-spacing:.4px; font-size:11px; text-transform:uppercase;
+  }
+  .corpo-ato table.anexo-tabela td{ color:var(--tinta); }
+
+  /* ── LINK DO PDF DE ARQUIVO ─────────────────────────────── */
+  .baixar-pdf{
+    margin:28px 0 6px; text-align:center; font-size:13px; letter-spacing:.5px;
+  }
+  .baixar-pdf a{
+    color:var(--ouro-escuro, #8a6a1e); text-decoration:none;
+    border-bottom:1px solid rgba(138,106,30,.45); padding-bottom:2px;
+  }
+  .baixar-pdf a:hover{ border-bottom-color:#8a6a1e; }
+
+  /* ── FECHO / ASSINATURA / CHANCELA / CÓDIGO ─────────────── */
+  .fecho-ato{
+    margin-top:54px;
+    text-align:center;
+  }
+  .fecho-ato .cifra{
+    width:88px; height:88px; object-fit:contain;
+    display:block; margin:0 auto 18px;
+  }
+  .fecho-ato .assinatura-imagem{
+    width:230px; height:138px; object-fit:contain;
+    display:block; margin:0 auto 6px;
+  }
+  .fecho-ato .nome{
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:700; color:var(--azul);
+    margin:0 0 4px;
+  }
+  .fecho-ato .cargo{
+    font-size:13px; color:var(--marrom); margin:0 0 22px;
+  }
+  .fecho-ato .assinatura-digital{
+    font-size:12px; line-height:1.7;
+    color:var(--cinza-assinatura); margin:0 0 44px;
+  }
+  .fecho-ato .chancela{
+    width:120px; height:120px; object-fit:contain;
+    display:block; margin:0 auto 10px;
+  }
+  .fecho-ato .rotulo-chancela{
+    font-size:10px; font-weight:700; letter-spacing:2.6px;
+    text-transform:uppercase; color:var(--ouro-escuro);
+    margin:0 0 34px;
+  }
+  .fecho-ato .codigo-barras{
+    display:block; margin:0 auto;
+  }
+  .fecho-ato .codigo-numero{
+    font-size:11px; letter-spacing:2px;
+    color:var(--azul); margin:12px 0 30px;
+    font-family:'EB Garamond',Georgia,serif;
+  }
+  .fecho-ato .registro{
+    font-size:11px; line-height:1.7;
+    color:var(--cinza-assinatura);
+  }
+
+  @media (max-width:760px){
+    .folha-ato{padding:32px 22px 38px; margin-top:22px}
+    .cabeca-ato .tipo-ato{font-size:24px}
+    .corpo-ato p{font-size:14.5px; line-height:1.8}
+    .fecho-ato .assinatura-imagem{width:190px; height:114px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ A FOLHA DO ATO ══════════════ -->
+<div class="folha-ato">
+
+  <div class="filete"></div>
+
+  <!-- CABEÇA -->
+  <header class="cabeca-ato">
+    <img class="brasao-ato" src="../../static/brasao_transparente.png" alt="Brasão de Armas Soberano do Reino Martyniano">
+    <p class="pais">REINO MARTYNIANO</p>
+    <h1 class="tipo-ato">Ato Legislativo</h1>
+    <p class="numero-ato">Nº 08/2026</p>
+    <p class="ementa">Dispõe sobre a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas e entes despersonalizados no Reino Martyniano, disciplina o regime de responsabilidade dos administradores e a desconsideração da personalidade jurídica, estabelece o Princípio da Tipicidade Tributária Unificada, revoga o Decreto-Lei nº 09.01/2026 e dá outras providências.</p>
+  </header>
+
+  
+
+  <!-- CORPO -->
+  <div class="corpo-ato">
+<h1>ATO LEGISLATIVO Nº 08/2026</h1>
+<p>Dispõe sobre a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas e entes despersonalizados no Reino Martyniano, disciplina o regime de responsabilidade dos administradores e a desconsideração da personalidade jurídica, estabelece o Princípio da Tipicidade Tributária Unificada, revoga o Decreto-Lei nº 09.01/2026 e dá outras providências.</p>
+<p>Nós, Kauan Martynius Rex I, Sua Majestade Real, o Rei Martyniano, pela Graça de Javé Todo-Poderoso e pela vontade soberana da Coroa Martyniana, no uso das atribuições que Nos são conferidas pela Constituição do Reino Martyniano (CF.2026) e pelo Ato Legislativo nº 01/2026;</p>
+<p>CONSIDERANDO que a modernização do Estado e a segurança do comércio e da inovação exigem a consolidação de um regime claro, seguro e abrangente para a constituição das pessoas jurídicas sob a soberania do Reino;</p>
+<p>CONSIDERANDO a recente promulgação do Ato Legislativo nº 07/2026, que instituiu a Autoridade Real de Registros e Fé Pública (ARR) e fixou no seu 3º Ofício Real a competência privativa para o registro de pessoas jurídicas e sociedades;</p>
+<p>CONSIDERANDO que o desenvolvimento científico, a manufatura tecnológica e a economia digital martyniana reclamam formatos societários contemporâneos, tais como consórcios de inovação, sociedades cibernéticas de propósito específico, guildas cooperativas e fundos de participação;</p>
+<p>CONSIDERANDO a imperiosa necessidade de coibir fraudes, desvios de finalidade, atos de lesão ao Erário Real e atentados contra a honra e os símbolos nacionais, fixando a responsabilidade civil e patrimonial solidária e ilimitada dos administradores;</p>
+<p>CONSIDERANDO, por fim, que a pluralidade de tipos societários não pode convolar-se em desordem fiscal ou sobrecarga administrativa, impondo-se a unificação e simplificação da matriz tributária aplicável aos entes registrados;</p>
+<p>PROMULGAMOS o seguinte Ato Legislativo:</p>
+<p>TÍTULO I
+DAS DISPOSIÇÕES GERAIS E DA PERSONALIDADE JURÍDICA</p>
+<p>Art. 1º A existência legal das pessoas jurídicas de direito privado e das entidades autônomas constituídas sob as leis do Reino Martyniano tem início com a inscrição de seus atos constitutivos, estatutos ou contratos sociais perante o 3º Ofício Real de Pessoas Jurídicas e Sociedades da Autoridade Real de Registros e Fé Pública (ARR).</p>
+<p>Parágrafo único. A emissão do Cadastro Nacional de Pessoa Jurídica Martyniana (CNPJ-M) e a expedição de certidões constitutivas competem com exclusividade à Autoridade Real de Registros e Fé Pública, processadas eletronicamente por meio da infraestrutura da Unidade Martyniana de Serviços Integrados (UMSI).</p>
+<p>Art. 2º As pessoas jurídicas gozam de personalidade jurídica e patrimônio próprios, distintos daqueles pertencentes aos seus sócios, fundadores, associados ou administradores, respondendo autonomamente por suas obrigações, salvo as exceções de desconsideração expressamente previstas neste Ato e na legislação penal da Coroa.</p>
+<p>TÍTULO II
+DA CLASSIFICAÇÃO DAS PESSOAS JURÍDICAS E ENTES ECONÔMICOS</p>
+<p>CAPÍTULO I
+DAS PESSOAS JURÍDICAS DE DIREITO PÚBLICO</p>
+<p>Art. 3º São pessoas jurídicas de direito público interno no Reino Martyniano:
+I – a Coroa de Estado, representada pela Administração da Coroa de Estado;
+II – o Governo Nacional e os Ministérios de Estado;
+III – as Unidades Administrativas Martynianas, Províncias e Comunas;
+IV – as autarquias, agências reguladoras e fundações públicas instituídas por ato do Soberano;
+V – as empresas públicas e sociedades de economia mista estratégicas do Reino, incluindo a manufatura de engenharia e os centros estatais de biotecnologia e pesquisa científica.</p>
+<p>Parágrafo único. As pessoas jurídicas de direito público gozam de imunidade tributária recíproca e submetem-se ao regime de direito público e ao controle direto da Coroa.</p>
+<p>CAPÍTULO II
+DAS SOCIEDADES EMPRESÁRIAS E COMERCIAIS</p>
+<p>Art. 4º São espécies de sociedades empresárias de direito privado admitidas no Reino Martyniano:
+I – o Empresário Individual (EI), constituído por uma única pessoa física que exerce atividade econômica organizada, com separação patrimonial vinculada ao capital declarado no registro;
+II – a Sociedade Limitada Unipessoal (SLU), personificada por um único titular, pessoa física ou jurídica, cuja responsabilidade é estritamente limitada ao capital social subscrito e integralizado;
+III – a Sociedade Limitada (Ltda.), constituída por dois ou mais sócios, cuja responsabilidade de cada um é circunscrita ao valor de suas quotas, respondendo todos solidariamente pela integralização do capital social.</p>
+<p>CAPÍTULO III
+DAS SOCIEDADES DE CONTROLE E PARTICIPAÇÃO (HOLDINGS)</p>
+<p>Art. 5º É facultada a instituição de Sociedades de Participação e Controle (Holdings), sob a forma de Sociedade Limitada, destinadas exclusivamente à:
+I – administração, consolidação e guarda de patrimônio móvel, imóvel e imaterial;
+II – participação em outras sociedades nacionais ou estrangeiras na condição de sócia, acionista ou controladora;
+III – estruturação e blindagem lícita de ativos familiares, corporativos ou institucionais autorizados pela Coroa.</p>
+<p>CAPÍTULO IV
+DOS ARRANJOS DE INOVAÇÃO E ESTRUTURAS ESPECIAIS</p>
+<p>Seção I
+Dos Consórcios de Inovação e Manufatura Estratégica (CIME)</p>
+<p>Art. 6º As empresas estatais de pesquisa e tecnologia, as pessoas jurídicas privadas e entidades científicas poderão constituir Consórcios de Inovação e Manufatura Estratégica (CIME), mediante contrato público registrado no 3º Ofício Real da ARR, com o escopo de executar projetos científicos específicos, manufatura de equipamentos sob demanda ou infraestrutura cibernética complexa.</p>
+<p>§ 1º O consórcio CIME não possui personalidade jurídica própria, e a sua formação não presume solidariedade passiva entre os consorciados perante terceiros, respondendo cada participante estritamente pelas obrigações e entregas técnicas fixadas no contrato de consórcio.</p>
+<p>§ 2º O consórcio é fiscalmente transparente, operando unicamente como centro de custos e articulação de projetos, cabendo a apuração e o recolhimento de tributos ou taxas diretamente a cada uma das entidades consorciadas em sua respectiva esfera jurídica.</p>
+<p>Seção II
+Das Sociedades de Propósito Específico Cibernéticas (SPE-C)</p>
+<p>Art. 7º A Sociedade de Propósito Específico Cibernética (SPE-C) constitui entidade de personificação jurídica simplificada, voltada estritamente à execução de empreendimento de base tecnológica, desenvolvimento de software, protocolos cibernéticos ou serviços computacionais em nuvem com duração temporária ou ciclo de vida delimitado.</p>
+<p>§ 1º O registro e a baixa da SPE-C dar-se-ão por procedimento sumário e automatizado no ambiente digital do Reino, perante a Autoridade Real de Registros e Fé Pública.</p>
+<p>§ 2º Concluído o propósito específico estabelecido no ato constitutivo ou expirado o prazo de vigência estipulado, a SPE-C considerar-se-á dissolvida de pleno direito, devendo os administradores arquivar a ata de encerramento em até trinta dias úteis.</p>
+<p>Seção III
+Dos Veículos e Fundos de Participação Soberana (FPS)</p>
+<p>Art. 8º Os Veículos e Fundos de Participação Soberana (FPS) configuram comunhões de recursos sem personalidade jurídica de direito privado tradicional, organizados sob o modelo de condomínio fechado, destinados à aquisição, aplicação e custódia de participações societárias, ativos estratégicos e títulos econômicos vinculados ao erário da Coroa ou a investidores civis autorizados.</p>
+<p>§ 1º O regulamento do FPS e o instrumento de nomeação de sua entidade administradora são obrigatoriamente registrados no 3º Ofício Real da ARR.</p>
+<p>§ 2º O patrimônio do FPS é segregado do patrimônio próprio da entidade administradora e dos cotistas, não respondendo pelas dívidas pessoais destes, ressalvada a ocorrência de fraude devidamente comprovada em juízo.</p>
+<p>Seção IV
+Das Cooperativas Técnicas e Guildas do Conhecimento</p>
+<p>Art. 9º As Cooperativas Técnicas e Guildas do Conhecimento são sociedades de natureza civil e pessoas jurídicas de direito privado, formadas por no mínimo três profissionais qualificados, orientadas pela cooperação mútua, prestação direta de serviços intelectuais, técnicos ou artesanais, e distribuição proporcional de sobras entre os associados.</p>
+<p>Parágrafo único. É vedada a emissão de quotas com valor especulativo de mercado pelas Cooperativas e Guildas, prevalecendo sempre o princípio da igualdade associativa e da disciplina corporativa de ofício.</p>
+<p>CAPÍTULO V
+DAS ASSOCIAÇÕES, FUNDAÇÕES E ENTIDADES CONFESSIONAIS</p>
+<p>Art. 1º 0. As associações civis sem fins econômicos e as fundações privadas regem-se por seus estatutos solenes, devidamente chancelados pelo 3º Ofício Real da ARR.</p>
+<p>§ 1º É peremptoriamente vedada a constituição ou manutenção de sociedades, associações ou entidades que configurem ordens secretas ou que imponham juramentos que colidam com a lealdade suprema devida à Coroa de Estado e à Constituição, sob pena de extinção compulsória e confisco de patrimônio.</p>
+<p>§ 2º As entidades confessionais devidamente reconhecidas no âmbito da Fé Ortodoxa Javenista Martyniana e do Supremo Conselho Javenista gozam de regime próprio de preservação espiritual e registro formal como entidades de utilidade pública e sagrada.</p>
+<p>TÍTULO III
+DA RESPONSABILIDADE DOS ADMINISTRADORES E DA DESCONSIDERAÇÃO DA PERSONALIDADE</p>
+<p>Art. 1º 1. Os administradores, diretores, gerentes e titulares de cargos de gestão nas pessoas jurídicas de direito privado devem exercer as suas funções com a diligência, fidelidade e retidão exigidas pela ordem pública do Reino.</p>
+<p>Art. 1º 2. O administrador responde pessoal, civil e regressivamente perante a pessoa jurídica e terceiros prejudicados por atos praticados com prevaricação, dolo, má-fé, excesso de mandato ou violação expressa da lei e do estatuto social.</p>
+<p>Art. 1º 3. O Poder Judiciário do Reino Martyniano ou a Coroa de Estado, no exercício da Unidade do Poder de Estado, poderá desconsiderar a personalidade jurídica da entidade para atingir diretamente os bens particulares de administradores, controladores e sócios de má-fé, mediante a aplicação do instituto da Desconsideração Soberana da Personalidade Jurídica.</p>
+<p>Art. 1º 4. Constituem causas legítimas e taxativas para a decretação da Desconsideração Soberana da Personalidade Jurídica:
+I – a confusão patrimonial manifesta entre os bens da entidade e os bens pessoais dos sócios ou administradores;
+II – o desvio doloso de finalidade societária para finalidade ilícita ou fraudulenta;
+III – a prática de fraude fiscal, sonegação, dissimulação de receitas ou inadimplemento intencional contra o Erário Real;
+IV – o uso da pessoa jurídica para a prática de atos de lesa-pátria, espionagem, sabotagem cibernética ou crimes tipificados no Código de Defesa da Honra Nacional;
+V – a utilização da firma para ofender os Símbolos Nacionais ou desacatar a autoridade perpétua da Coroa Martyniana.</p>
+<p>Art. 1º 5. A decretação da desconsideração importará:
+I – a penhora, indisponibilidade ou confisco de bens pessoais suficientes para a quitação integral do passivo apurado;
+II – a inabilitação registral automática do responsável perante a Autoridade Real de Registros e Fé Pública, pelo prazo de dois a cinco anos, para exercer cargos de direção ou registrar novas sociedades no Reino;
+III – a remessa incontinenti dos autos aos órgãos ministeriais da Coroa para abertura da correlata persecução penal, se houver indício de crime.</p>
+<p>TÍTULO IV
+DO PRINCÍPIO DA TIPICIDADE TRIBUTÁRIA UNIFICADA</p>
+<p>Art. 1º 6. O regime societário, de governança e de separação de riscos adotado pela entidade não implica a criação de obrigações tributárias fragmentadas ou superpostas, vigorando no Reino Martyniano o Princípio da Tipicidade Tributária Unificada.</p>
+<p>Art. 1º 7. Todas as pessoas jurídicas e entes econômicos registrados perante a Autoridade Real de Registros e Fé Pública serão classificados compulsoriamente em uma de três faixas tributárias universais do Erário Real:
+I – Faixa I (Imunidade e Isenção Soberana): aplicável aos órgãos de soberania da Coroa de Estado, Unidades Administrativas, corporações de defesa e segurança, à Ordem Ortodoxa Javenista e às instituições científicas estatais formalmente declaradas de utilidade pública sagrada ou estatal;
+II – Faixa II (Tarifa Única Digital Simplificada): aplicável aos Empresários Individuais, Sociedades Limitadas Unipessoais, Sociedades de Propósito Específico Cibernéticas (SPE-C) e Cooperativas Técnicas, consubstanciada em taxa fixa e anual de manutenção registral e fiscal, sem exigência de escrituração contábil complexa;
+III – Faixa III (Regime Geral do Erário): aplicável às Sociedades Limitadas pluripessoais, Sociedades de Controle e Participação (Holdings) e grandes empreendimentos privados, consistente em exação calculada linearmente sobre faturamento bruto apurado em transações na moeda do Estado ou seu equivalente financeiro.</p>
+<p>Art. 1º 8. Os Consórcios de Inovação e Manufatura Estratégica (CIME) e os Veículos e Fundos de Participação Soberana (FPS) não constituem sujeitos passivos tributários autônomos, operando no regime de transparência fiscal absoluta, tributando-se unicamente os ingressos de lucro distribuídos aos cotistas e empresas consorciadas, conforme suas respectivas faixas originárias.</p>
+<p>TÍTULO V
+DAS DISPOSIÇÕES TRANSITÓRIAS E FINAIS</p>
+<p>Art. 1º 9. As pessoas jurídicas que já possuam registro sob o manto da ordem jurídica anterior ficam automaticamente recepcionadas perante o 3º Ofício Real da ARR, devendo proceder à eventual adequação estatutária à nova tipologia no prazo de até cento e oitenta dias da publicação deste diploma.</p>
+<p>Art. 2º 0. Fica integralmente revogado o Decreto-Lei nº 09.01/2026, de 23 de janeiro de 2026, substituído em todos os seus efeitos de direito pelo presente Ato Legislativo.</p>
+<p>Art. 2º 1. Os procedimentos operacionais de emissão de cadastros e envio de balanços serão disciplinados por ato normativo da Chefia do Governo e da Autoridade Real de Registros e Fé Pública.</p>
+<p>Art. 2º 2. Este Ato Legislativo entra em vigor na data de sua publicação no Diário Oficial.</p>
+<p>Registre-se, Publique-se e Cumpra-se.</p>
+<p>O Rei o deseja.</p>
+<p>Kauan Martynius Rex I
+Sua Majestade Real, o Rei Martyniano</p>
+<p>Distrito Real de Kauan-Grado, Comuna de Kauan-Grado, 3 de novembro de 2026.</p>
+  </div>
+
+  
+
+  <!-- FECHO -->
+  <footer class="fecho-ato">
+    <img class="cifra" src="../../static/cifra_real_transparente.png" alt="Cifra Real">
+    <img class="assinatura-imagem" src="../../static/assinatura_rei.png" alt="Assinatura de Sua Majestade">
+    <p class="nome">Kauan Martynius Rex I</p>
+    <p class="cargo">Sua Majestade Real, o Rei Martyniano</p>
+    <p class="assinatura-digital">Assinado digitalmente em 19 de dezembro de 2026, em Kauan-Grado<br>Código de autenticação AL082026R57BF422B5E<br>SHA-256 57bf422b5e915b067fe7444263915c3d…</p>
+    <img class="chancela" src="../../static/chancela_coroa_martyniano.png" alt="Chancela da Coroa">
+    <p class="rotulo-chancela">Chancela da Coroa</p>
+    <svg class="codigo-barras" viewBox="0 0 253.000 48" width="253.000" height="48" role="img" aria-label="Codigo de barras AL082026R57BF422B5E" xmlns="http://www.w3.org/2000/svg"><rect x="10.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="13.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="16.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="21.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="23.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="27.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="32.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="36.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="39.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="43.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="45.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="49.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="54.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="58.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="62.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="65.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="69.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="72.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="76.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="81.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="84.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="87.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="89.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="94.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="98.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="103.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="105.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="109.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="112.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="117.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="120.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="124.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="127.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="131.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="135.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="137.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="142.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="146.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="151.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="153.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="157.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="160.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="164.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="168.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="173.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="175.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="179.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="184.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="186.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="190.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="192.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="197.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="200.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="205.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="208.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="212.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="215.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="219.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="222.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="226.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="230.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="235.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="239.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="241.000" y="0" width="2.000" height="48" fill="#1c1a18"/></svg>
+    <p class="codigo-numero">AL082026R57BF422B5E</p>
+    <p class="registro">Registrado no Soberano Cartório Nacional do Reino Martyniano · Fé pública · Designador AL.08.2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

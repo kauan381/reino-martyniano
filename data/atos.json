@@ -96,6 +96,23 @@
     "assinatura_numero": "18/2026"
   },
   {
+    "designador": "AL.08.2026",
+    "titulo": "ATO LEGISLATIVO Nº 08/2026",
+    "ementa": "Dispõe sobre a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas e entes despersonalizados no Reino Martyniano, disciplina o regime de responsabilidade dos administradores e a desconsideração da personalidade jurídica, estabelece o Princípio da Tipicidade Tributária Unificada, revoga o Decreto-Lei nº 09.01/2026 e dá outras providências.",
+    "data": "19/12/2026",
+    "sha256": "57bf422b5e915b067fe7444263915c3d9d3ac6268365b911d2cd8a1eecbb05ea",
+    "pagina": "AL.08.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/AL.08.2026.md",
+    "preparado_em": "2026-12-19T15:55:23",
+    "publicado": true,
+    "categoria": "Ato Legislativo",
+    "nome": "Ato Legislativo n.º 08/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-19T15:55:23",
+    "assinatura_numero": "19/2026"
+  },
+  {
     "designador": "ATA.01.2026",
     "titulo": "ATA DE INSTALAÇÃO DA CÂMARA DOS COMUNS",
     "ementa": "Registra a sessão de instalação da Câmara dos Comuns das Cortes Martynianas, nos termos dos artigos 15 e 33 do Ato Legislativo nº 04/2026.",
