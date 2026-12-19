@@ -185,7 +185,8 @@
     "categoria": "Decretos Reais",
     "nome": "Decreto Real N.º 27/2026",
     "ano": "2026",
-    "template": "atos/DR.26.2026.html"
+    "template": "atos/DR.26.2026.html",
+    "tipo": "Decreto Real"
   },
   {
     "designador": "DR.27.2026",
@@ -202,6 +203,7 @@
     "ano": "2026",
     "estado": "sancionado",
     "publicado_em": "2026-12-17T23:54:25",
-    "assinatura_numero": "17/2026"
+    "assinatura_numero": "17/2026",
+    "tipo": "Decreto Real"
   }
 ]
