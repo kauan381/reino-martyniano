@@ -239,5 +239,22 @@
     "publicado_em": "2026-12-17T23:54:25",
     "assinatura_numero": "17/2026",
     "tipo": "Decreto Real"
+  },
+  {
+    "designador": "DR.28.2026",
+    "titulo": "DECRETO REAL Nº 28/2026",
+    "ementa": "Dispõe sobre a criação da Corporação Martyniana de Radiodifusão (CMR), define a sua natureza, finalidade, princípios editoriais e estrutura orgânica, absorve os acervos de mídia anteriores e dá outras providências.",
+    "data": "19/12/2026",
+    "sha256": "54c4cc8b6cbbc78f968a9cab6392888ed4f1b9121c668762bda379f04268c9c6",
+    "pagina": "DR.28.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.28.2026.md",
+    "preparado_em": "2026-12-19T16:08:55",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 28/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-19T16:08:55",
+    "assinatura_numero": "21/2026"
   }
 ]
