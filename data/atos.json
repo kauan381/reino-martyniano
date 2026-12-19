@@ -79,6 +79,23 @@
     "publicado_em": "2026-11-03T12:44:01"
   },
   {
+    "designador": "AL.07.2026",
+    "titulo": "ATO LEGISLATIVO Nº 07/2026",
+    "ementa": "Dispõe sobre a extinção da denominação Soberano Cartório Nacional, institui a Autoridade Real de Registros e Fé Pública, estabelece a sua divisão orgânica em cinco Ofícios Reais especializados, fixa o prazo de noventa dias para a regularização institucional pelo Estado, convalida expressamente todos os atos e registros pretéritos, revoga o Decreto Real nº 02/2026 e dá outras providências.",
+    "data": "17/12/2026",
+    "sha256": "29e83f1e01d7ce8d057d6047cc050879855c694ee1a6aff8ee5f494ede7cb103",
+    "pagina": "AL.07.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/AL.07.2026.md",
+    "preparado_em": "2026-12-19T15:14:38",
+    "publicado": true,
+    "categoria": "Ato Legislativo",
+    "nome": "Ato Legislativo n.º 07/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-19T15:14:38",
+    "assinatura_numero": "18/2026"
+  },
+  {
     "designador": "ATA.01.2026",
     "titulo": "ATA DE INSTALAÇÃO DA CÂMARA DOS COMUNS",
     "ementa": "Registra a sessão de instalação da Câmara dos Comuns das Cortes Martynianas, nos termos dos artigos 15 e 33 do Ato Legislativo nº 04/2026.",
