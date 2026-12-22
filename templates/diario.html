@@ -1,50 +1,98 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diário Oficial — Reino Martyniano</title>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ titulo_secao or 'Diário Oficial' }} — Reino Martyniano</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='institucional.css') }}">
 <style>
-  /* Abas do Diário Oficial — separação por tipo de ato */
-  .abas { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 14px; }
-  .aba {
-    background:#0b1220; color:#c9d4e4; border:1px solid #2a3b55;
-    padding:8px 16px; border-radius:8px; cursor:pointer; font-size:14px;
-    font-family:inherit; transition:all .15s;
+  .secoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 18px 0 22px; }
+  .sec-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px; border-radius: 10px; text-decoration: none;
+    background: #0b1220; border: 1px solid #263650; color: #dbe5f4; transition: 0.16s;
   }
-  .aba:hover { border-color:#b08d42; color:#f0f4fb; }
-  .aba.ativa { background:#b08d42; color:#0b1220; border-color:#b08d42; font-weight:600; }
-  .ato-item { display:flex; }
-  .ato-item.oculto { display:none; }
-  .ato-data { white-space:nowrap; }
+  .sec-card:hover { border-color: #b08d42; transform: translateY(-1px); }
+  .sec-card.ativa { background: linear-gradient(135deg, #162642, #0f1b30); border-color: #b08d42; box-shadow: 0 4px 16px rgba(176,141,66,0.18); }
+  .sec-card-top { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #b08d42; font-weight: 700; }
+  .sec-card-nome { font-size: 14.5px; font-weight: 700; color: #f8fafc; margin: 4px 0; }
+  .sec-card-qtd { font-size: 12px; color: #94a3b8; }
+  .comp-destaque {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; text-decoration: none;
+    background: linear-gradient(135deg, rgba(176,141,66,0.16), rgba(16,33,58,0.85));
+    border: 1px solid #b08d42; color: #f8fafc;
+  }
+  .comp-destaque:hover { background: linear-gradient(135deg, rgba(176,141,66,0.26), rgba(16,33,58,0.95)); }
+  .ato-item { display: flex; }
+  .ato-data { white-space: nowrap; }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="logo"><img src="/static/bandeira_nacional.png" class="mini" alt="Bandeira"> Reino <span>Martyniano</span></div>
-  <nav><a href="/">Início</a><a href="/leis">Leis</a><a href="/ministerios">Ministérios</a><a href="/instituicoes">Instituições</a><a href="/noticias">Notícias</a></nav>
+  <div class="logo"><img src="/static/brasao_transparente.png" class="mini" alt="Brasão"> Reino <span>Martyniano</span></div>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/diario-oficial">Diário Oficial</a>
+    <a href="/compendio">Compêndio do Direito</a>
+    <a href="/leis">Leis</a>
+    <a href="/ministerios">Ministérios</a>
+    <a href="/noticias">Notícias</a>
+  </nav>
 </header>
 <main class="form-page">
   <div class="card wide">
-    <div class="breadcrumb"><a href="/">Início</a><span>›</span><span>Diário Oficial</span></div>
-    <h2>Diário Oficial do Reino</h2>
-    <p class="sub-text">Atos, normas e publicações oficiais do Estado, separados por tipo.</p>
+    <div class="breadcrumb">
+      <a href="/">Início</a><span>›</span>
+      <a href="/diario-oficial">Diário Oficial</a>
+      {% if secao_slug != 'todos' %}<span>›</span><span>{{ titulo_secao }}</span>{% endif %}
+    </div>
+
+    <h2>{{ titulo_secao or 'Diário Oficial do Reino' }}</h2>
+    <p class="sub-text">{{ desc_secao or 'Edição eletrônica oficial dos atos normativos, constitucionais e administrativos da Coroa de Estado.' }}</p>
+
+    <a href="/compendio" class="comp-destaque">
+      <div>
+        <div style="font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:#e2c275; font-weight:700;">Guia Legislativo Oficial</div>
+        <strong style="font-size:16px; display:block; margin:2px 0;">Compêndio do Direito Martyniano</strong>
+        <span style="font-size:13px; color:#cbd5e1;">Entenda como o Direito do Reino funciona na prática, organizado por ramos temáticos para cidadãos e estrangeiros.</span>
+      </div>
+      <span style="padding:8px 14px; background:#b08d42; color:#0b1220; border-radius:6px; font-weight:700; font-size:13px;">Abrir Compêndio →</span>
+    </a>
+
+    <div class="secoes-grid">
+      <a href="/diario-oficial" class="sec-card {% if secao_slug == 'todos' %}ativa{% endif %}">
+        <span class="sec-card-top">Edição Geral</span>
+        <span class="sec-card-nome">Todas as Publicações</span>
+        <span class="sec-card-qtd">{{ contagens.todos }} atos vigentes</span>
+      </a>
+      <a href="/diario-oficial/constituicao" class="sec-card {% if secao_slug == 'constituicao' %}ativa{% endif %}">
+        <span class="sec-card-top">Seção I</span>
+        <span class="sec-card-nome">Constituição</span>
+        <span class="sec-card-qtd">{{ contagens.constituicao }} diploma</span>
+      </a>
+      <a href="/diario-oficial/atos-legislativos" class="sec-card {% if secao_slug == 'atos-legislativos' %}ativa{% endif %}">
+        <span class="sec-card-top">Seção II</span>
+        <span class="sec-card-nome">Atos Legislativos</span>
+        <span class="sec-card-qtd">{{ contagens.atos_legislativos }} atos</span>
+      </a>
+      <a href="/diario-oficial/decretos-reais" class="sec-card {% if secao_slug == 'decretos-reais' %}ativa{% endif %}">
+        <span class="sec-card-top">Seção III</span>
+        <span class="sec-card-nome">Decretos Reais</span>
+        <span class="sec-card-qtd">{{ contagens.decretos_reais }} decretos</span>
+      </a>
+      <a href="/diario-oficial/resolucoes" class="sec-card {% if secao_slug == 'resolucoes' %}ativa{% endif %}">
+        <span class="sec-card-top">Seção IV</span>
+        <span class="sec-card-nome">Resoluções e Diretivas</span>
+        <span class="sec-card-qtd">{{ contagens.resolucoes }} atos</span>
+      </a>
+    </div>
 
     {% if atos %}
-    <h3 class="sec">Atos publicados</h3>
-    <div class="abas" id="abas">
-      <button class="aba ativa" data-tipo="todos">Todos</button>
-      <button class="aba" data-tipo="Constituição">Constituição</button>
-      <button class="aba" data-tipo="Atos Legislativos">Atos Legislativos</button>
-      <button class="aba" data-tipo="Decretos Reais">Decretos Reais</button>
-      <button class="aba" data-tipo="Resoluções">Resoluções</button>
-      <button class="aba" data-tipo="Outros">Outros</button>
-    </div>
+    <h3 class="sec">{{ titulo_lista or 'Atos Publicados nesta Seção' }} ({{ atos|length }})</h3>
     <div class="atos-lista">
       {% for a in atos %}
-      {% set prefixo = a.designador.split('.')[0] %}
-      {% set grupo = 'Constituição' if prefixo == 'CF' else ('Atos Legislativos' if prefixo == 'AL' else ('Decretos Reais' if prefixo == 'DR' else ('Resoluções' if prefixo == 'RES' else 'Outros'))) %}
-      <a class="ato-item" data-tipo="{{ grupo }}" href="/diario-oficial/{{ a.designador }}">
+      <a class="ato-item" href="/diario-oficial/{{ a.designador }}">
         <span class="ato-desig">{{ a.designador }}</span>
         <span class="ato-corpo">
           <strong>{{ a.titulo }}</strong>
@@ -56,46 +104,11 @@
     </div>
     {% else %}
     <div class="aviso-vazio">
-      <p>Nenhum ato publicado até o momento. Os atos aprovados e assinados são publicados aqui pelo Ofício de Publicação.</p>
+      <p>Nenhum ato publicado nesta seção até o momento.</p>
     </div>
     {% endif %}
-
-    <h3 class="sec">Instrumentos Normativos</h3>
-    <ul class="lista">
-      {% for c in est.categorias_leis %}<li>{{ c }}</li>{% endfor %}
-    </ul>
-
-    <h3 class="sec">Instrumentos de Regulação</h3>
-    <ul class="lista">
-      {% for c in est.categorias_regulacao %}<li>{{ c }}</li>{% endfor %}
-    </ul>
-
-    <h3 class="sec">Atos de Pessoal</h3>
-    <ul class="lista">{% for a in est.atos_pessoal %}<li>{{ a }}</li>{% endfor %}</ul>
-
-    <h3 class="sec">Atos Diversos</h3>
-    <ul class="lista">{% for a in est.atos_diversos %}<li>{{ a }}</li>{% endfor %}</ul>
   </div>
 </main>
 <footer>Reino Martyniano · Estado Digital · Diário Oficial</footer>
-<script>
-  (function () {
-    var abas = document.querySelectorAll('#abas .aba');
-    var itens = document.querySelectorAll('.ato-item');
-    function filtra(tipo) {
-      abas.forEach(function (b) { b.classList.toggle('ativa', b.getAttribute('data-tipo') === tipo); });
-      itens.forEach(function (i) {
-        var mostra = tipo === 'todos' || i.getAttribute('data-tipo') === tipo;
-        i.classList.toggle('oculto', !mostra);
-      });
-    }
-    abas.forEach(function (b) {
-      b.addEventListener('click', function () { filtra(b.getAttribute('data-tipo')); });
-    });
-    var params = new URLSearchParams(window.location.search);
-    var tipoInicial = params.get('tipo') || 'todos';
-    filtra(tipoInicial);
-  })();
-</script>
 </body>
 </html>

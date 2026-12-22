@@ -1,50 +1,98 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diário Oficial — Reino Martyniano</title>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário Oficial do Reino — Reino Martyniano</title>
 <link rel="stylesheet" href="../static/style.css">
 <link rel="stylesheet" href="../static/institucional.css">
 <style>
-  /* Abas do Diário Oficial — separação por tipo de ato */
-  .abas { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 14px; }
-  .aba {
-    background:#0b1220; color:#c9d4e4; border:1px solid #2a3b55;
-    padding:8px 16px; border-radius:8px; cursor:pointer; font-size:14px;
-    font-family:inherit; transition:all .15s;
+  .secoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 18px 0 22px; }
+  .sec-card {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 12px 14px; border-radius: 10px; text-decoration: none;
+    background: #0b1220; border: 1px solid #263650; color: #dbe5f4; transition: 0.16s;
   }
-  .aba:hover { border-color:#b08d42; color:#f0f4fb; }
-  .aba.ativa { background:#b08d42; color:#0b1220; border-color:#b08d42; font-weight:600; }
-  .ato-item { display:flex; }
-  .ato-item.oculto { display:none; }
-  .ato-data { white-space:nowrap; }
+  .sec-card:hover { border-color: #b08d42; transform: translateY(-1px); }
+  .sec-card.ativa { background: linear-gradient(135deg, #162642, #0f1b30); border-color: #b08d42; box-shadow: 0 4px 16px rgba(176,141,66,0.18); }
+  .sec-card-top { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #b08d42; font-weight: 700; }
+  .sec-card-nome { font-size: 14.5px; font-weight: 700; color: #f8fafc; margin: 4px 0; }
+  .sec-card-qtd { font-size: 12px; color: #94a3b8; }
+  .comp-destaque {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 14px 18px; border-radius: 10px; margin-bottom: 22px; text-decoration: none;
+    background: linear-gradient(135deg, rgba(176,141,66,0.16), rgba(16,33,58,0.85));
+    border: 1px solid #b08d42; color: #f8fafc;
+  }
+  .comp-destaque:hover { background: linear-gradient(135deg, rgba(176,141,66,0.26), rgba(16,33,58,0.95)); }
+  .ato-item { display: flex; }
+  .ato-data { white-space: nowrap; }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="logo"><img src="../static/bandeira_nacional.png" class="mini" alt="Bandeira"> Reino <span>Martyniano</span></div>
-  <nav><a href="../">Início</a><a href="../leis">Leis</a><a href="../ministerios">Ministérios</a><a href="../instituicoes">Instituições</a><a href="../noticias">Notícias</a></nav>
+  <div class="logo"><img src="../static/brasao_transparente.png" class="mini" alt="Brasão"> Reino <span>Martyniano</span></div>
+  <nav>
+    <a href="../">Início</a>
+    <a href="../diario-oficial">Diário Oficial</a>
+    <a href="../compendio">Compêndio do Direito</a>
+    <a href="../leis">Leis</a>
+    <a href="../ministerios">Ministérios</a>
+    <a href="../noticias">Notícias</a>
+  </nav>
 </header>
 <main class="form-page">
   <div class="card wide">
-    <div class="breadcrumb"><a href="../">Início</a><span>›</span><span>Diário Oficial</span></div>
+    <div class="breadcrumb">
+      <a href="../">Início</a><span>›</span>
+      <a href="../diario-oficial">Diário Oficial</a>
+      
+    </div>
+
     <h2>Diário Oficial do Reino</h2>
-    <p class="sub-text">Atos, normas e publicações oficiais do Estado, separados por tipo.</p>
+    <p class="sub-text">Edição eletrônica oficial dos atos normativos, constitucionais e administrativos da Coroa de Estado.</p>
+
+    <a href="../compendio" class="comp-destaque">
+      <div>
+        <div style="font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:#e2c275; font-weight:700;">Guia Legislativo Oficial</div>
+        <strong style="font-size:16px; display:block; margin:2px 0;">Compêndio do Direito Martyniano</strong>
+        <span style="font-size:13px; color:#cbd5e1;">Entenda como o Direito do Reino funciona na prática, organizado por ramos temáticos para cidadãos e estrangeiros.</span>
+      </div>
+      <span style="padding:8px 14px; background:#b08d42; color:#0b1220; border-radius:6px; font-weight:700; font-size:13px;">Abrir Compêndio →</span>
+    </a>
+
+    <div class="secoes-grid">
+      <a href="../diario-oficial" class="sec-card ativa">
+        <span class="sec-card-top">Edição Geral</span>
+        <span class="sec-card-nome">Todas as Publicações</span>
+        <span class="sec-card-qtd">17 atos vigentes</span>
+      </a>
+      <a href="../diario-oficial/constituicao" class="sec-card ">
+        <span class="sec-card-top">Seção I</span>
+        <span class="sec-card-nome">Constituição</span>
+        <span class="sec-card-qtd">1 diploma</span>
+      </a>
+      <a href="../diario-oficial/atos-legislativos" class="sec-card ">
+        <span class="sec-card-top">Seção II</span>
+        <span class="sec-card-nome">Atos Legislativos</span>
+        <span class="sec-card-qtd">8 atos</span>
+      </a>
+      <a href="../diario-oficial/decretos-reais" class="sec-card ">
+        <span class="sec-card-top">Seção III</span>
+        <span class="sec-card-nome">Decretos Reais</span>
+        <span class="sec-card-qtd">8 decretos</span>
+      </a>
+      <a href="../diario-oficial/resolucoes" class="sec-card ">
+        <span class="sec-card-top">Seção IV</span>
+        <span class="sec-card-nome">Resoluções e Diretivas</span>
+        <span class="sec-card-qtd">0 atos</span>
+      </a>
+    </div>
 
     
-    <h3 class="sec">Atos publicados</h3>
-    <div class="abas" id="abas">
-      <button class="aba ativa" data-tipo="todos">Todos</button>
-      <button class="aba" data-tipo="Constituição">Constituição</button>
-      <button class="aba" data-tipo="Atos Legislativos">Atos Legislativos</button>
-      <button class="aba" data-tipo="Decretos Reais">Decretos Reais</button>
-      <button class="aba" data-tipo="Resoluções">Resoluções</button>
-      <button class="aba" data-tipo="Outros">Outros</button>
-    </div>
+    <h3 class="sec">Todas as Publicações Vigentes (17)</h3>
     <div class="atos-lista">
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.01.2026">
+      <a class="ato-item" href="../diario-oficial/AL.01.2026">
         <span class="ato-desig">AL.01.2026</span>
         <span class="ato-corpo">
           <strong>ATO LEGISLATIVO Nº 01/2026</strong>
@@ -53,9 +101,7 @@
         <span class="ato-data">22/09/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.02.2026">
+      <a class="ato-item" href="../diario-oficial/AL.02.2026">
         <span class="ato-desig">AL.02.2026</span>
         <span class="ato-corpo">
           <strong>Ato Legislativo nº 02/2026</strong>
@@ -64,9 +110,7 @@
         <span class="ato-data">29/09/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.03.2026">
+      <a class="ato-item" href="../diario-oficial/AL.03.2026">
         <span class="ato-desig">AL.03.2026</span>
         <span class="ato-corpo">
           <strong>Ato Legislativo nº 03/2026</strong>
@@ -75,9 +119,7 @@
         <span class="ato-data">07/10/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.04.2026">
+      <a class="ato-item" href="../diario-oficial/AL.04.2026">
         <span class="ato-desig">AL.04.2026</span>
         <span class="ato-corpo">
           <strong>Ato Legislativo nº 04/2026</strong>
@@ -86,9 +128,7 @@
         <span class="ato-data">19/10/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.05.2026">
+      <a class="ato-item" href="../diario-oficial/AL.05.2026">
         <span class="ato-desig">AL.05.2026</span>
         <span class="ato-corpo">
           <strong>Ato Legislativo nº 05/2026</strong>
@@ -97,9 +137,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.06.2026">
+      <a class="ato-item" href="../diario-oficial/AL.06.2026">
         <span class="ato-desig">AL.06.2026</span>
         <span class="ato-corpo">
           <strong>Ato Legislativo nº 06/2026</strong>
@@ -108,9 +146,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.07.2026">
+      <a class="ato-item" href="../diario-oficial/AL.07.2026">
         <span class="ato-desig">AL.07.2026</span>
         <span class="ato-corpo">
           <strong>ATO LEGISLATIVO Nº 07/2026</strong>
@@ -119,9 +155,7 @@
         <span class="ato-data">19/12/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Atos Legislativos" href="../diario-oficial/AL.08.2026">
+      <a class="ato-item" href="../diario-oficial/AL.08.2026">
         <span class="ato-desig">AL.08.2026</span>
         <span class="ato-corpo">
           <strong>ATO LEGISLATIVO Nº 08/2026</strong>
@@ -130,9 +164,7 @@
         <span class="ato-data">19/12/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Constituição" href="../diario-oficial/CF.2026">
+      <a class="ato-item" href="../diario-oficial/CF.2026">
         <span class="ato-desig">CF.2026</span>
         <span class="ato-corpo">
           <strong>CONSTITUIÇÃO DO REINO MARTYNIANO</strong>
@@ -141,9 +173,7 @@
         <span class="ato-data">06/09/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.21.2026">
+      <a class="ato-item" href="../diario-oficial/DR.21.2026">
         <span class="ato-desig">DR.21.2026</span>
         <span class="ato-corpo">
           <strong>Decreto Real nº 21/2026</strong>
@@ -152,9 +182,7 @@
         <span class="ato-data">19/10/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.22.2026">
+      <a class="ato-item" href="../diario-oficial/DR.22.2026">
         <span class="ato-desig">DR.22.2026</span>
         <span class="ato-corpo">
           <strong>Decreto Real nº 22/2026</strong>
@@ -163,9 +191,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.23.2026">
+      <a class="ato-item" href="../diario-oficial/DR.23.2026">
         <span class="ato-desig">DR.23.2026</span>
         <span class="ato-corpo">
           <strong>Decreto Real nº 23/2026</strong>
@@ -174,9 +200,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.24.2026">
+      <a class="ato-item" href="../diario-oficial/DR.24.2026">
         <span class="ato-desig">DR.24.2026</span>
         <span class="ato-corpo">
           <strong>Decreto Real nº 24/2026</strong>
@@ -185,9 +209,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.25.2026">
+      <a class="ato-item" href="../diario-oficial/DR.25.2026">
         <span class="ato-desig">DR.25.2026</span>
         <span class="ato-corpo">
           <strong>Decreto Real nº 25/2026</strong>
@@ -196,9 +218,7 @@
         <span class="ato-data">03/11/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.26.2026">
+      <a class="ato-item" href="../diario-oficial/DR.26.2026">
         <span class="ato-desig">DR.26.2026</span>
         <span class="ato-corpo">
           <strong>DECRETO REAL N.º 26/2026</strong>
@@ -207,9 +227,7 @@
         <span class="ato-data">17/12/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.27.2026">
+      <a class="ato-item" href="../diario-oficial/DR.27.2026">
         <span class="ato-desig">DR.27.2026</span>
         <span class="ato-corpo">
           <strong>DECRETO REAL Nº 27/2026</strong>
@@ -218,9 +236,7 @@
         <span class="ato-data">17/12/2026</span>
       </a>
       
-      
-      
-      <a class="ato-item" data-tipo="Decretos Reais" href="../diario-oficial/DR.28.2026">
+      <a class="ato-item" href="../diario-oficial/DR.28.2026">
         <span class="ato-desig">DR.28.2026</span>
         <span class="ato-corpo">
           <strong>DECRETO REAL Nº 28/2026</strong>
@@ -231,43 +247,8 @@
       
     </div>
     
-
-    <h3 class="sec">Instrumentos Normativos</h3>
-    <ul class="lista">
-      <li>Constituição</li><li>Atos Constitucionais</li><li>Atos Legislativos</li><li>Decretos Reais</li><li>Diretivas Reais</li><li>Resoluções</li>
-    </ul>
-
-    <h3 class="sec">Instrumentos de Regulação</h3>
-    <ul class="lista">
-      <li>Estatuto da Monarquia</li>
-    </ul>
-
-    <h3 class="sec">Atos de Pessoal</h3>
-    <ul class="lista"><li>Nomeações</li><li>Exonerações</li><li>Aposentadoria</li><li>Contratação de Servidor</li></ul>
-
-    <h3 class="sec">Atos Diversos</h3>
-    <ul class="lista"><li>Editais</li><li>Contratações</li><li>Balanços</li><li>Comunicados e Pronunciamentos</li></ul>
   </div>
 </main>
 <footer>Reino Martyniano · Estado Digital · Diário Oficial</footer>
-<script>
-  (function () {
-    var abas = document.querySelectorAll('#abas .aba');
-    var itens = document.querySelectorAll('.ato-item');
-    function filtra(tipo) {
-      abas.forEach(function (b) { b.classList.toggle('ativa', b.getAttribute('data-tipo') === tipo); });
-      itens.forEach(function (i) {
-        var mostra = tipo === 'todos' || i.getAttribute('data-tipo') === tipo;
-        i.classList.toggle('oculto', !mostra);
-      });
-    }
-    abas.forEach(function (b) {
-      b.addEventListener('click', function () { filtra(b.getAttribute('data-tipo')); });
-    });
-    var params = new URLSearchParams(window.location.search);
-    var tipoInicial = params.get('tipo') || 'todos';
-    filtra(tipoInicial);
-  })();
-</script>
 </body>
 </html>

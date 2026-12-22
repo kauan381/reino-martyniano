@@ -232,9 +232,44 @@ def compendio_direito():
         })
     return render_template('compendio.html', est=ler_estado(), livros=livros, mapa_atos=mapa_atos, total_atos=len(atos))
 
+def _render_diario_secao(slug='todos'):
+    todos = atos_publicados()
+    contagens = {
+        'todos': len(todos),
+        'constituicao': sum(1 for a in todos if (a.get('designador') or '').startswith('CF.')),
+        'atos_legislativos': sum(1 for a in todos if (a.get('designador') or '').startswith('AL.')),
+        'decretos_reais': sum(1 for a in todos if (a.get('designador') or '').startswith('DR.')),
+        'resolucoes': sum(1 for a in todos if (a.get('designador') or '').startswith(('RES.', 'DIR.', 'AC.'))),
+    }
+    mapa_secoes = {
+        'todos': ('Diário Oficial do Reino', 'Edição eletrônica oficial dos atos normativos, constitucionais e administrativos da Coroa de Estado.', 'Todas as Publicações Vigentes', todos),
+        'constituicao': ('Constituição do Reino Martyniano — Seção I', 'Lei Fundamental e Texto Único Reconciliado da Reforma Institucional de 2026.', 'Diploma Constitucional Vigente', [a for a in todos if (a.get('designador') or '').startswith('CF.')]),
+        'atos-legislativos': ('Atos Legislativos — Seção II', 'Normas primárias aprovadas pelo Parlamento e sancionadas por Sua Majestade Real.', 'Atos Legislativos Publicados', [a for a in todos if (a.get('designador') or '').startswith('AL.')]),
+        'decretos-reais': ('Decretos Reais — Seção III', 'Atos normativos e executivos emanados diretamente da Coroa de Estado.', 'Decretos Reais Publicados', [a for a in todos if (a.get('designador') or '').startswith('DR.')]),
+        'resolucoes': ('Resoluções e Diretivas — Seção IV', 'Atos regulamentares, diretivas reais e resoluções do Conselho de Estado.', 'Resoluções e Diretivas Publicadas', [a for a in todos if (a.get('designador') or '').startswith(('RES.', 'DIR.', 'AC.'))]),
+    }
+    titulo_secao, desc_secao, titulo_lista, filtrados = mapa_secoes.get(slug, mapa_secoes['todos'])
+    return render_template('diario.html', est=ler_estado(), atos=filtrados, secao_slug=slug, titulo_secao=titulo_secao, desc_secao=desc_secao, titulo_lista=titulo_lista, contagens=contagens)
+
 @app.route('/diario-oficial')
 def diario():
-    return render_template('diario.html', est=ler_estado(), atos=atos_publicados())
+    return _render_diario_secao('todos')
+
+@app.route('/diario-oficial/constituicao')
+def diario_constituicao():
+    return _render_diario_secao('constituicao')
+
+@app.route('/diario-oficial/atos-legislativos')
+def diario_atos_legislativos():
+    return _render_diario_secao('atos-legislativos')
+
+@app.route('/diario-oficial/decretos-reais')
+def diario_decretos_reais():
+    return _render_diario_secao('decretos-reais')
+
+@app.route('/diario-oficial/resolucoes')
+def diario_resolucoes():
+    return _render_diario_secao('resolucoes')
 
 
 @app.route('/diario-oficial/maquete')

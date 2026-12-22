@@ -13,6 +13,11 @@ from app import app  # noqa: E402
 rotas = [
     ('/', 'index.html'),
     ('/diario-oficial', 'diario-oficial/index.html'),
+    ('/diario-oficial/constituicao', 'diario-oficial/constituicao/index.html'),
+    ('/diario-oficial/atos-legislativos', 'diario-oficial/atos-legislativos/index.html'),
+    ('/diario-oficial/decretos-reais', 'diario-oficial/decretos-reais/index.html'),
+    ('/diario-oficial/resolucoes', 'diario-oficial/resolucoes/index.html'),
+    ('/compendio', 'compendio/index.html'),
     ('/leis', 'leis/index.html'),
     ('/ministerios', 'ministerios/index.html'),
     ('/instituicoes', 'instituicoes/index.html'),
