@@ -357,7 +357,7 @@ def ato_publicado(designador):
 
 @app.route('/leis')
 def leis():
-    return render_template('leis.html', est=ler_estado())
+    return redirect(url_for('diario'))
 
 @app.route('/ministerios')
 def ministerios():
