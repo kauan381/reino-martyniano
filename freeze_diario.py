@@ -18,7 +18,6 @@ rotas = [
     ('/diario-oficial/decretos-reais', 'diario-oficial/decretos-reais/index.html'),
     ('/diario-oficial/resolucoes', 'diario-oficial/resolucoes/index.html'),
     ('/compendio', 'compendio/index.html'),
-    ('/leis', 'leis/index.html'),
     ('/ministerios', 'ministerios/index.html'),
     ('/instituicoes', 'instituicoes/index.html'),
     ('/noticias', 'noticias/index.html'),
