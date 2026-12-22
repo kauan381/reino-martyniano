@@ -1,0 +1,64 @@
+[
+  {
+    "id": "livro-1", "numero": "Livro I", "curto": "Teoria Constitucional e Soberania",
+    "titulo": "Teoria Constitucional, Unidade do Poder de Estado e Soberania",
+    "secoes": [
+      {"subtitulo": "1. Natureza Jurídica do Estado e Poder Constituinte Originário", "texto": "Nos termos do Artigo 1º da Constituição do Reino Martyniano (CF.2026), o Estado afirma-se como pessoa jurídica de direito público soberana, independente e perpétua, constituída sob a forma de Microestado Paraestatal Soberano. O poder constituinte originário reside na Coroa Martyniana, exercido por Sua Majestade Real, Kauan Martynius Rex I, sobre os fundamentos axiológicos da Sabedoria, Força e Fé (Artigo 2º), da Primazia do Dever sobre o gozo de direitos (Artigo 2º, § 1º) e da disciplina institucional contra o fanatismo e a desordem (Artigo 2º, § 2º)."},
+      {"subtitulo": "2. O Princípio da Unidade do Poder de Estado", "texto": "Diferentemente do modelo liberal clássico de fragmentação da soberania, o Artigo 3º da CF.2026 e o preâmbulo do Ato Legislativo nº 04/2026 consagram o Princípio da Unidade do Poder de Estado. Por esse cânone dogmático, as funções de legislar, administrar e julgar emanam da própria Coroa como órgãos de desconcentração funcional, permanecendo permanentemente sujeitas à avocação, ao veto e à anulação reais sempre que o interesse supremo do Estado o exigir."},
+      {"subtitulo": "3. Consolidação Dinástica, Heráldica e Extinção de Denominações Pretéritas", "texto": "A Reforma Institucional de 2026 extinguiu definitivamente a antiga denominação estadual (CF.2026, Artigo 1º, § 1º), consolidando o nome dinástico oficial de Kauan Martynius Rex I (Decreto Real nº 27/2026). A heráldica estatal é disciplinada pelo Ato Legislativo nº 02/2026 e pelo Decreto Real nº 22/2026, que instituem o Estandarte Real e reservam o Brasão da Coroa de Estado aos atos legislativos e documentos de identidade, distinguindo-o dos Selos de Estado, Justiça e Diplomacia."}
+    ],
+    "hermeneutica": "Qualquer norma, símbolo ou ato administrativo que ostente denominação estadual extinta ou contrarie a Unidade do Poder de Estado padece de nulidade absoluta originária, devendo ser assim declarada de ofício pelas Cortes Martynianas.",
+    "atos": ["CF.2026", "AL.01.2026", "AL.02.2026", "DR.22.2026", "DR.27.2026"]
+  },
+  {
+    "id": "livro-2", "numero": "Livro II", "curto": "Coroa, Conselho e Magistratura Digital",
+    "titulo": "Direito Administrativo Soberano, Conselho da Coroa e Magistratura Digital",
+    "secoes": [
+      {"subtitulo": "1. Arquitetura Ministerial e os Ofícios do Reino", "texto": "O Ato Legislativo nº 01/2026 estrutura a Administração Pública da Coroa de Estado em oito Ministérios de Estado (Artigo 38), cujo provimento e exoneração constituem prerrogativa livre e privativa do Soberano (Artigo 39). Pelo Decreto Real nº 25/2026, os oito Ministérios foram coletivamente providos com definição precisa dos Ofícios especializados e da regra de acumulação temporária de pastas para assegurar continuidade administrativa ininterrupta."},
+      {"subtitulo": "2. Conselho da Coroa de Estado e Regência do Primeiro-Ministro", "texto": "Regulamentado pelo Decreto Real nº 24/2026 (com fundamento nos Artigos 20 a 22 e 42 do AL.01/2026), o Conselho da Coroa de Estado é órgão permanente de alta consulta e deliberação, imune à extinção por decurso de prazo, cujos membros têm assento ex officio no Senado Real (AL.04/2026, Artigo 3º, II). Complementarmente, o Decreto Real nº 23/2026 disciplina a regência do cargo de Primeiro-Ministro pela magistratura digital."},
+      {"subtitulo": "3. Estatuto Jurídico dos Agentes de Inteligência Autorizados", "texto": "Inovação singular do Direito Público Martyniano, reconhecida expressamente nos Decretos Reais nº 23/2026 e nº 25/2026, os agentes de inteligência autorizados pela Coroa atuam institucionalmente como ofícios e magistraturas digitais vinculadas, submetidos ao dever de fidelidade, rastreabilidade documental e subordinação hierárquica ao Soberano."}
+    ],
+    "hermeneutica": "No exame de competência administrativa, presume-se legítimo o ato praticado por titular de Ofício ou magistratura digital regularmente provida por Decreto Real, salvo avocação expressa da Coroa.",
+    "atos": ["CF.2026", "AL.01.2026", "DR.23.2026", "DR.24.2026", "DR.25.2026"]
+  },
+  {
+    "id": "livro-3", "numero": "Livro III", "curto": "Parlamento e Direito Eleitoral",
+    "titulo": "Direito Parlamentar, Processo Legislativo e Direito Eleitoral",
+    "secoes": [
+      {"subtitulo": "1. Composição Tricameral e Regime de Deliberação", "texto": "O Ato Legislativo nº 04/2026 organiza as instâncias deliberativas do Reino no Senado Real, na Câmara dos Comuns e no Tribunato dos Povos, fixando os quóruns de instalação, o rito de deliberação, a publicidade das sessões e o regime de sanção ou veto real. A participação do Conselho da Coroa no Senado Real assegura a integração orgânica entre a experiência de Estado e a representação cívica."},
+      {"subtitulo": "2. Direito Eleitoral, Delegado Real e Justiça Eleitoral (STERM)", "texto": "O Ato Legislativo nº 05/2026 codifica o Direito Eleitoral Martyniano, instituindo o colégio eleitoral, os critérios objetivos de alistamento e elegibilidade, a figura institucional do Delegado Real, o regime dos partidos e dos referendos, bem como o contencioso eleitoral julgado pelo Soberano Tribunal Eleitoral do Reino Martyniano (STERM), previsto no Artigo 34 do Ato Legislativo nº 04/2026."}
+    ],
+    "hermeneutica": "A validade das deliberações parlamentares depende cumulativamente de instalação regular em ata, publicidade oficial e sanção soberana expressa ('O Rei consente').",
+    "atos": ["AL.04.2026", "AL.05.2026"]
+  },
+  {
+    "id": "livro-4", "numero": "Livro IV", "curto": "Cortes e Autoridade de Fé Pública",
+    "titulo": "Organização Judiciária, Cortes Martynianas e Direito Registral",
+    "secoes": [
+      {"subtitulo": "1. Jurisdição das Cortes Martynianas", "texto": "Disciplinadas pelo Ato Legislativo nº 04/2026, as Cortes Martynianas exercem a jurisdição ordinária e constitucional por delegação soberana da Coroa, cabendo-lhes dirimir litígios entre cidadãos, apreciar a compatibilidade material das normas infraconstitucionais com a CF.2026 e salvaguardar a segurança jurídica."},
+      {"subtitulo": "2. Autoridade Real de Registros e Fé Pública e os Cinco Ofícios", "texto": "O Ato Legislativo nº 07/2026 extinguiu a antiga denominação de Soberano Cartório Nacional, revogou o Decreto Real nº 02/2026 e instituiu a Autoridade Real de Registros e Fé Pública, estruturada organicamente em cinco Ofícios Reais especializados. O diploma convalidou expressamente todos os atos e registros pretéritos e fixou o prazo de noventa dias para a regularização institucional pelo Estado."}
+    ],
+    "hermeneutica": "Todo registro lavrado sob a antiga nomenclatura cartorária goza de plena convalidação legal por força do AL.07/2026, produzindo efeitos erga omnes mediante verificação do código de autenticação e resumo SHA-256.",
+    "atos": ["AL.04.2026", "AL.07.2026"]
+  },
+  {
+    "id": "livro-5", "numero": "Livro V", "curto": "Pessoas Jurídicas, Tributação e Recepção",
+    "titulo": "Direito Civil Institucional, Tipicidade Tributária e Recepção Normativa",
+    "secoes": [
+      {"subtitulo": "1. Pessoas Jurídicas, Responsabilidade e Desconsideração", "texto": "O Ato Legislativo nº 08/2026 estabelece o estatuto geral das pessoas jurídicas e entes despersonalizados no Reino Martyniano, regulando sua tipologia, constituição, classificação e extinção. Fixa ainda o regime de responsabilidade pessoal dos administradores por atos ilícitos ou abuso de finalidade, disciplinando os pressupostos legais da desconsideração da personalidade jurídica."},
+      {"subtitulo": "2. Princípio da Tipicidade Tributária Unificada e Recepção Legal", "texto": "O mesmo Ato Legislativo nº 08/2026 consagra o Princípio da Tipicidade Tributária Unificada (revogando o antigo Decreto-Lei nº 09.01/2026), vedando a exigência de exação sem lei formal estrita. Paralelamente, o Ato Legislativo nº 06/2026 regula a recepção condicionada do acervo normativo anterior à Reforma de 2026, sanando defeitos históricos de numeração e condicionando a vigência pretérita à compatibilidade constitucional."}
+    ],
+    "hermeneutica": "Na interpretação tributária e societária, aplica-se a estrita legalidade (AL.08/2026); quanto às normas anteriores a 2026, o intérprete deve verificar previamente se foram recepcionadas nos termos do AL.06/2026.",
+    "atos": ["AL.06.2026", "AL.08.2026"]
+  },
+  {
+    "id": "livro-6", "numero": "Livro VI", "curto": "Padrão Documental, Defesa e Imprensa",
+    "titulo": "Direito Documental v2.0, Defesa Civil e Comunicação Pública",
+    "secoes": [
+      {"subtitulo": "1. Forma Substancial e Requisitos de Validade Documental (DR.21/2026)", "texto": "Pelo Decreto Real nº 21/2026, a forma do ato oficial integra a própria substância de sua autoridade. O Padrão Documental v2.0 exige papel marfim, tinta ferro-gálica, tipografia EB Garamond e Playfair Display servidas localmente, alinhamento à esquerda sem hifenização ou travessão no corpo, assinatura do Soberano (requisito essencial de validade sob pena de nulidade, Artigo 6º), chancela da Coroa, código de barras e resumo criptográfico SHA-256."},
+      {"subtitulo": "2. Defesa Civil (CRCDC) e Radiodifusão Pública (CMR)", "texto": "Completam a ordem institucional o Decreto Real nº 26/2026, que institui o Comissariado Real para Crises e Defesa Civil (CRCDC) para resposta coordenada a emergências, e o Decreto Real nº 28/2026, que cria a Corporação Martyniana de Radiodifusão (CMR) como veículo oficial de comunicação, cultura e difusão institucional do Reino."}
+    ],
+    "hermeneutica": "Conforme o Artigo 6º do DR.21/2026, é nulo de pleno direito qualquer suposto ato oficial que careça da assinatura soberana e do registro correspondente no Diário Oficial.",
+    "atos": ["DR.21.2026", "DR.26.2026", "DR.28.2026"]
+  }
+]

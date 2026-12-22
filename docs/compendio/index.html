@@ -1,316 +1,349 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compêndio do Direito Martyniano — Diário Oficial</title>
-<meta name="description" content="Guia Legislativo Oficial do Reino Martyniano: síntese explicativa do ordenamento jurídico para cidadãos, autoridades e estrangeiros.">
+<title>Compêndio do Direito Martyniano — Tratado Sistemático Oficial</title>
 <link rel="stylesheet" href="../static/style.css">
-<link rel="stylesheet" href="../static/institucional.css">
+<style>
+  @font-face { font-family: 'EB Garamond'; src: local('EB Garamond'), local('Garamond'), local('Georgia'); }
+  @font-face { font-family: 'Playfair Display'; src: local('Playfair Display'), local('Georgia'); }
+  body.tratado-body { background: #ede6dc; color: #1c1a18; font-family: 'EB Garamond', Georgia, serif; margin: 0; }
+  .tratado-wrap { max-width: 1320px; margin: 28px auto 60px; padding: 0 22px; display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 960px) { .tratado-wrap { grid-template-columns: 1fr; } }
+
+  .sumario-lateral {
+    position: sticky; top: 20px; background: #f5f0eb; border: 1px solid #b08d42;
+    border-top: 4px solid #10213a; padding: 20px; box-shadow: 0 8px 24px rgba(16,33,58,0.08);
+  }
+  .sumario-titulo { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; color: #10213a; font-weight: 700; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #b08d42; }
+  .sumario-busca { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #b08d42; background: #fffdf9; color: #1c1a18; font-family: inherit; font-size: 14px; margin-bottom: 14px; }
+  .sumario-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sumario-lista a { text-decoration: none; color: #1c1a18; font-size: 14.5px; line-height: 1.35; display: block; padding: 5px 8px; border-left: 2px solid transparent; }
+  .sumario-lista a:hover { color: #10213a; border-left-color: #b08d42; background: rgba(176,141,66,0.10); }
+  .sumario-lista small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; }
+
+  .folha-tratado {
+    background: #f5f0eb; border: 1px solid #c9b382; padding: 44px 52px;
+    box-shadow: 0 12px 36px rgba(16,33,58,0.10);
+  }
+  @media (max-width: 720px) { .folha-tratado { padding: 26px 20px; } }
+  .cab-coroa { text-align: center; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 2px solid #b08d42; }
+  .cab-coroa img { height: 96px; margin-bottom: 10px; }
+  .cab-orgao { font-size: 12.5px; letter-spacing: 4px; text-transform: uppercase; color: #b08d42; font-weight: 700; }
+  .cab-cartorio { font-size: 11px; letter-spacing: 2.6px; text-transform: uppercase; color: #8a6a1e; margin-top: 4px; }
+  .cab-h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #10213a; margin: 14px 0 8px; font-weight: 700; }
+  .cab-ementa { font-style: italic; font-size: 16.5px; color: #8a6a1e; max-width: 760px; margin: 0 auto; line-height: 1.5; }
+
+  .prolegomenos { background: #faf6ef; border-left: 3px solid #b08d42; padding: 18px 22px; margin-bottom: 34px; font-size: 17px; line-height: 1.7; text-align: left; }
+  .livro-sec { margin-bottom: 44px; padding-bottom: 32px; border-bottom: 1px solid rgba(176,141,66,0.45); }
+  .livro-num { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; }
+  .livro-h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; color: #10213a; margin: 4px 0 16px; }
+  .sub-doutrina { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: #10213a; margin: 20px 0 8px; font-weight: 700; }
+  .livro-sec p { font-size: 17.5px; line-height: 1.72; color: #1c1a18; margin: 0 0 14px; text-align: left; hyphens: none; }
+  .nota-juris { background: #eee6d8; border: 1px solid #c9b382; padding: 15px 18px; margin: 16px 0; font-size: 16.5px; line-height: 1.65; }
+  .nota-juris strong { color: #10213a; }
+  .diplomas-box { margin-top: 18px; padding-top: 12px; border-top: 1px dashed #b08d42; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .diploma-link { display: inline-block; padding: 5px 11px; background: #10213a; color: #f5f0eb; text-decoration: none; font-size: 13.5px; border-radius: 3px; }
+  .diploma-link:hover { background: #8a6a1e; }
+</style>
 </head>
-<body>
+<body class="tratado-body">
 <header class="topbar">
-  <div class="logo"><img src="../static/brasao_transparente.png" class="mini" alt="Brasão de Armas Soberano"> Reino <span>Martyniano</span></div>
+  <div class="logo"><img src="../static/brasao_transparente.png" class="mini" alt="Brasão"> Reino <span>Martyniano</span></div>
   <nav>
     <a href="../">Início</a>
     <a href="../quem-somos">Quem somos</a>
-    <a href="../nossa-historia">Nossa História</a>
     <a href="../a-monarquia">A Monarquia</a>
     <a href="../o-microestado">O Microestado</a>
-    <a href="../a-espiritualidade">A Espiritualidade</a>
-    <a href="../as-guerras-patrioticas">As Guerras Patrióticas</a>
-    <a href="../simbolos-nacionais">Símbolos Nacionais</a>
-    <a href="../ciencia-javenista">Ciência Javenista</a>
-    <a href="../perguntas-frequentes">Perguntas Frequentes</a>
     <a href="../diario-oficial">Diário Oficial</a>
     <a href="../compendio">Compêndio</a>
   </nav>
 </header>
 
-<main>
-  <section class="pag-topo">
-    <div class="container">
-      <span class="trilha"><a href="../">Início</a> · Conheça o Reino · Diário Oficial · Compêndio Legislativo</span>
-      <h1>Compêndio do Direito Martyniano</h1>
-      <p>Guia Legislativo Oficial e Síntese Sistemática do Ordenamento Jurídico Vigente — destinado a cidadãos, autoridades da Coroa e visitantes estrangeiros.</p>
-    </div>
-  </section>
+<div class="tratado-wrap">
+  <aside class="sumario-lateral">
+    <div class="sumario-titulo">Índice Sistemático</div>
+    <input type="text" id="buscaTratado" class="sumario-busca" placeholder="Filtrar institutos, artigos ou leis..." oninput="filtrarTratado()">
+    <ul class="sumario-lista">
+      
+      <li><a href="#livro-1"><small>Livro I</small>Teoria Constitucional e Soberania</a></li>
+      
+      <li><a href="#livro-2"><small>Livro II</small>Coroa, Conselho e Magistratura Digital</a></li>
+      
+      <li><a href="#livro-3"><small>Livro III</small>Parlamento e Direito Eleitoral</a></li>
+      
+      <li><a href="#livro-4"><small>Livro IV</small>Cortes e Autoridade de Fé Pública</a></li>
+      
+      <li><a href="#livro-5"><small>Livro V</small>Pessoas Jurídicas, Tributação e Recepção</a></li>
+      
+      <li><a href="#livro-6"><small>Livro VI</small>Padrão Documental, Defesa e Imprensa</a></li>
+      
+      <li><a href="#livro-7"><small>Livro VII</small>Atos Recentes</a></li>
+      
+    </ul>
+  </aside>
 
-  <section class="container pag-corpo">
+  <main class="folha-tratado">
+    <div class="cab-coroa">
+      <img src="../static/brasao_transparente.png" alt="Brasão da Coroa de Estado">
+      <div class="cab-orgao">Coroa de Estado Martyniana</div>
+      <div class="cab-cartorio">Autoridade Real de Registros e Fé Pública · Diário Oficial</div>
+      <h1 class="cab-h1">Compêndio do Direito Martyniano</h1>
+      <div class="cab-ementa">Tratado Doutrinário, Sistemático e Hermenêutico do Ordenamento Jurídico Vigente após a Reforma Institucional de 2026 — elaborado para o estudo de magistrados, legisladores, cidadãos e pesquisadores estrangeiros.</div>
+    </div>
+
+    <div class="prolegomenos">
+      <strong>Prolegômenos Metodológicos:</strong> O presente Compêndio não constitui mera catalogação cronológica de diplomas, mas a exposição sistemática da dogmática jurídica do <strong>Reino Martyniano</strong>. Cada Livro analisa os fundamentos constitucionais, a arquitetura orgânica, os requisitos formais de validade e a aplicação hermenêutica dos institutos vigentes, vinculando expressamente cada tese doutrinária aos artigos da Constituição (CF.2026), dos Atos Legislativos (AL) e dos Decretos Reais (DR) sancionados por Sua Majestade Real, <strong>Kauan Martynius Rex I</strong>.
+    </div>
     
-<style>
-  .comp-busca { width: 100%; padding: 12px 16px; border: 1.5px solid #b08d42; border-radius: 6px; background: #fffdf9; color: #1c1a18; font-family: inherit; font-size: 16px; margin-bottom: 18px; }
-  .comp-indice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; padding-bottom: 16px; border-bottom: 1px solid rgba(176,141,66,0.35); }
-  .comp-pill { padding: 6px 13px; border: 1px solid #b08d42; border-radius: 4px; text-decoration: none; color: #10213a; font-size: 13.5px; font-weight: 600; background: #faf6ef; }
-  .comp-pill:hover { background: #10213a; color: #f5f0eb; }
-  .livro-bloco { background: #fffdf9; border: 1px solid rgba(176,141,66,0.42); border-left: 4px solid #10213a; border-radius: 6px; padding: 22px 24px; margin-bottom: 24px; }
-  .livro-sobre { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; margin-bottom: 4px; }
-  .livro-titulo { font-size: 22px; color: #10213a; margin: 0 0 12px 0; }
-  .livro-guia p { margin: 0 0 12px 0; line-height: 1.65; color: #1c1a18; text-align: left; }
-  .caixa-pratica { background: #f5f0eb; border: 1px solid rgba(176,141,66,0.35); border-radius: 5px; padding: 14px 16px; margin: 14px 0; }
-  .caixa-pratica strong { color: #10213a; }
-  .atos-vinc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(176,141,66,0.45); align-items: center; }
-  .ato-tag { display: inline-block; padding: 5px 11px; background: #10213a; color: #f5f0eb; text-decoration: none; border-radius: 4px; font-size: 13px; }
-  .ato-tag:hover { background: #8a6a1e; }
-</style>
-
-<p><strong>Nota Introdutória aos Leitores e Estrangeiros:</strong> Este Compêndio sistematiza o Direito vigente no <strong>Reino Martyniano</strong> após a Reforma Institucional de 2026. Em vez de exigir a leitura isolada de dezenas de diplomas, cada Livro explica como as instituições funcionam na prática, quais garantias protegem cidadãos e visitantes, e indica os atos oficiais publicados no Diário Oficial.</p>
-
-<input type="text" id="filtroCompendio" class="comp-busca" placeholder="Pesquisar no Compêndio (ex.: cidadania, estrangeiros, ministérios, parlamento, cartório, padrão documental)..." oninput="filtrarCompendio()">
-
-<div class="comp-indice">
-  
-  <a href="#livro-1" class="comp-pill">Livro I · Ordem Constitucional e Soberania</a>
-  
-  <a href="#livro-2" class="comp-pill">Livro II · Coroa e Administração Ministerial</a>
-  
-  <a href="#livro-3" class="comp-pill">Livro III · Parlamento e Direito Eleitoral</a>
-  
-  <a href="#livro-4" class="comp-pill">Livro IV · Justiça, Cortes e Fé Pública</a>
-  
-  <a href="#livro-5" class="comp-pill">Livro V · Pessoas Jurídicas e Recepção Legal</a>
-  
-  <a href="#livro-6" class="comp-pill">Livro VI · Padrão Documental, Defesa e Imprensa</a>
-  
-  <a href="#livro-7" class="comp-pill">Livro VII · Atos Complementares Recentes</a>
-  
+    <section id="livro-1" class="livro-sec" data-busca="teoria constitucional, unidade do poder de estado e soberania nos termos do artigo 1º da constituição do reino martyniano (cf.2026), o estado afirma-se como pessoa jurídica de direito público soberana, independente e perpétua, constituída sob a forma de microestado paraestatal soberano. o poder constituinte originário reside na coroa martyniana, exercido por sua majestade real, kauan martynius rex i, sobre os fundamentos axiológicos da sabedoria, força e fé (artigo 2º), da primazia do dever sobre o gozo de direitos (artigo 2º, § 1º) e da disciplina institucional contra o fanatismo e a desordem (artigo 2º, § 2º). diferentemente do modelo liberal clássico de fragmentação da soberania, o artigo 3º da cf.2026 e o preâmbulo do ato legislativo nº 04/2026 consagram o princípio da unidade do poder de estado. por esse cânone dogmático, as funções de legislar, administrar e julgar emanam da própria coroa como órgãos de desconcentração funcional, permanecendo permanentemente sujeitas à avocação, ao veto e à anulação reais sempre que o interesse supremo do estado o exigir. a reforma institucional de 2026 extinguiu definitivamente a antiga denominação estadual (cf.2026, artigo 1º, § 1º), consolidando o nome dinástico oficial de kauan martynius rex i (decreto real nº 27/2026). a heráldica estatal é disciplinada pelo ato legislativo nº 02/2026 e pelo decreto real nº 22/2026, que instituem o estandarte real e reservam o brasão da coroa de estado aos atos legislativos e documentos de identidade, distinguindo-o dos selos de estado, justiça e diplomacia. qualquer norma, símbolo ou ato administrativo que ostente denominação estadual extinta ou contrarie a unidade do poder de estado padece de nulidade absoluta originária, devendo ser assim declarada de ofício pelas cortes martynianas. cf.2026 al.01.2026 al.02.2026 dr.22.2026 dr.27.2026">
+      <div class="livro-num">Livro I</div>
+      <h2 class="livro-h2">Teoria Constitucional, Unidade do Poder de Estado e Soberania</h2>
+      
+        <h3 class="sub-doutrina">1. Natureza Jurídica do Estado e Poder Constituinte Originário</h3>
+        <p>Nos termos do Artigo 1º da Constituição do Reino Martyniano (CF.2026), o Estado afirma-se como pessoa jurídica de direito público soberana, independente e perpétua, constituída sob a forma de Microestado Paraestatal Soberano. O poder constituinte originário reside na Coroa Martyniana, exercido por Sua Majestade Real, Kauan Martynius Rex I, sobre os fundamentos axiológicos da Sabedoria, Força e Fé (Artigo 2º), da Primazia do Dever sobre o gozo de direitos (Artigo 2º, § 1º) e da disciplina institucional contra o fanatismo e a desordem (Artigo 2º, § 2º).</p>
+      
+        <h3 class="sub-doutrina">2. O Princípio da Unidade do Poder de Estado</h3>
+        <p>Diferentemente do modelo liberal clássico de fragmentação da soberania, o Artigo 3º da CF.2026 e o preâmbulo do Ato Legislativo nº 04/2026 consagram o Princípio da Unidade do Poder de Estado. Por esse cânone dogmático, as funções de legislar, administrar e julgar emanam da própria Coroa como órgãos de desconcentração funcional, permanecendo permanentemente sujeitas à avocação, ao veto e à anulação reais sempre que o interesse supremo do Estado o exigir.</p>
+      
+        <h3 class="sub-doutrina">3. Consolidação Dinástica, Heráldica e Extinção de Denominações Pretéritas</h3>
+        <p>A Reforma Institucional de 2026 extinguiu definitivamente a antiga denominação estadual (CF.2026, Artigo 1º, § 1º), consolidando o nome dinástico oficial de Kauan Martynius Rex I (Decreto Real nº 27/2026). A heráldica estatal é disciplinada pelo Ato Legislativo nº 02/2026 e pelo Decreto Real nº 22/2026, que instituem o Estandarte Real e reservam o Brasão da Coroa de Estado aos atos legislativos e documentos de identidade, distinguindo-o dos Selos de Estado, Justiça e Diplomacia.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> Qualquer norma, símbolo ou ato administrativo que ostente denominação estadual extinta ou contrarie a Unidade do Poder de Estado padece de nulidade absoluta originária, devendo ser assim declarada de ofício pelas Cortes Martynianas.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/CF.2026" class="diploma-link">CF.2026 · CONSTITUIÇÃO DO REINO MARTYNIANO</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.01.2026" class="diploma-link">AL.01.2026 · ATO LEGISLATIVO Nº 01/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.02.2026" class="diploma-link">AL.02.2026 · Ato Legislativo nº 02/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.22.2026" class="diploma-link">DR.22.2026 · Decreto Real nº 22/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.27.2026" class="diploma-link">DR.27.2026 · DECRETO REAL Nº 27/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-2" class="livro-sec" data-busca="direito administrativo soberano, conselho da coroa e magistratura digital o ato legislativo nº 01/2026 estrutura a administração pública da coroa de estado em oito ministérios de estado (artigo 38), cujo provimento e exoneração constituem prerrogativa livre e privativa do soberano (artigo 39). pelo decreto real nº 25/2026, os oito ministérios foram coletivamente providos com definição precisa dos ofícios especializados e da regra de acumulação temporária de pastas para assegurar continuidade administrativa ininterrupta. regulamentado pelo decreto real nº 24/2026 (com fundamento nos artigos 20 a 22 e 42 do al.01/2026), o conselho da coroa de estado é órgão permanente de alta consulta e deliberação, imune à extinção por decurso de prazo, cujos membros têm assento ex officio no senado real (al.04/2026, artigo 3º, ii). complementarmente, o decreto real nº 23/2026 disciplina a regência do cargo de primeiro-ministro pela magistratura digital. inovação singular do direito público martyniano, reconhecida expressamente nos decretos reais nº 23/2026 e nº 25/2026, os agentes de inteligência autorizados pela coroa atuam institucionalmente como ofícios e magistraturas digitais vinculadas, submetidos ao dever de fidelidade, rastreabilidade documental e subordinação hierárquica ao soberano. no exame de competência administrativa, presume-se legítimo o ato praticado por titular de ofício ou magistratura digital regularmente provida por decreto real, salvo avocação expressa da coroa. cf.2026 al.01.2026 dr.23.2026 dr.24.2026 dr.25.2026">
+      <div class="livro-num">Livro II</div>
+      <h2 class="livro-h2">Direito Administrativo Soberano, Conselho da Coroa e Magistratura Digital</h2>
+      
+        <h3 class="sub-doutrina">1. Arquitetura Ministerial e os Ofícios do Reino</h3>
+        <p>O Ato Legislativo nº 01/2026 estrutura a Administração Pública da Coroa de Estado em oito Ministérios de Estado (Artigo 38), cujo provimento e exoneração constituem prerrogativa livre e privativa do Soberano (Artigo 39). Pelo Decreto Real nº 25/2026, os oito Ministérios foram coletivamente providos com definição precisa dos Ofícios especializados e da regra de acumulação temporária de pastas para assegurar continuidade administrativa ininterrupta.</p>
+      
+        <h3 class="sub-doutrina">2. Conselho da Coroa de Estado e Regência do Primeiro-Ministro</h3>
+        <p>Regulamentado pelo Decreto Real nº 24/2026 (com fundamento nos Artigos 20 a 22 e 42 do AL.01/2026), o Conselho da Coroa de Estado é órgão permanente de alta consulta e deliberação, imune à extinção por decurso de prazo, cujos membros têm assento ex officio no Senado Real (AL.04/2026, Artigo 3º, II). Complementarmente, o Decreto Real nº 23/2026 disciplina a regência do cargo de Primeiro-Ministro pela magistratura digital.</p>
+      
+        <h3 class="sub-doutrina">3. Estatuto Jurídico dos Agentes de Inteligência Autorizados</h3>
+        <p>Inovação singular do Direito Público Martyniano, reconhecida expressamente nos Decretos Reais nº 23/2026 e nº 25/2026, os agentes de inteligência autorizados pela Coroa atuam institucionalmente como ofícios e magistraturas digitais vinculadas, submetidos ao dever de fidelidade, rastreabilidade documental e subordinação hierárquica ao Soberano.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> No exame de competência administrativa, presume-se legítimo o ato praticado por titular de Ofício ou magistratura digital regularmente provida por Decreto Real, salvo avocação expressa da Coroa.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/CF.2026" class="diploma-link">CF.2026 · CONSTITUIÇÃO DO REINO MARTYNIANO</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.01.2026" class="diploma-link">AL.01.2026 · ATO LEGISLATIVO Nº 01/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.23.2026" class="diploma-link">DR.23.2026 · Decreto Real nº 23/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.24.2026" class="diploma-link">DR.24.2026 · Decreto Real nº 24/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.25.2026" class="diploma-link">DR.25.2026 · Decreto Real nº 25/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-3" class="livro-sec" data-busca="direito parlamentar, processo legislativo e direito eleitoral o ato legislativo nº 04/2026 organiza as instâncias deliberativas do reino no senado real, na câmara dos comuns e no tribunato dos povos, fixando os quóruns de instalação, o rito de deliberação, a publicidade das sessões e o regime de sanção ou veto real. a participação do conselho da coroa no senado real assegura a integração orgânica entre a experiência de estado e a representação cívica. o ato legislativo nº 05/2026 codifica o direito eleitoral martyniano, instituindo o colégio eleitoral, os critérios objetivos de alistamento e elegibilidade, a figura institucional do delegado real, o regime dos partidos e dos referendos, bem como o contencioso eleitoral julgado pelo soberano tribunal eleitoral do reino martyniano (sterm), previsto no artigo 34 do ato legislativo nº 04/2026. a validade das deliberações parlamentares depende cumulativamente de instalação regular em ata, publicidade oficial e sanção soberana expressa (&#39;o rei consente&#39;). al.04.2026 al.05.2026">
+      <div class="livro-num">Livro III</div>
+      <h2 class="livro-h2">Direito Parlamentar, Processo Legislativo e Direito Eleitoral</h2>
+      
+        <h3 class="sub-doutrina">1. Composição Tricameral e Regime de Deliberação</h3>
+        <p>O Ato Legislativo nº 04/2026 organiza as instâncias deliberativas do Reino no Senado Real, na Câmara dos Comuns e no Tribunato dos Povos, fixando os quóruns de instalação, o rito de deliberação, a publicidade das sessões e o regime de sanção ou veto real. A participação do Conselho da Coroa no Senado Real assegura a integração orgânica entre a experiência de Estado e a representação cívica.</p>
+      
+        <h3 class="sub-doutrina">2. Direito Eleitoral, Delegado Real e Justiça Eleitoral (STERM)</h3>
+        <p>O Ato Legislativo nº 05/2026 codifica o Direito Eleitoral Martyniano, instituindo o colégio eleitoral, os critérios objetivos de alistamento e elegibilidade, a figura institucional do Delegado Real, o regime dos partidos e dos referendos, bem como o contencioso eleitoral julgado pelo Soberano Tribunal Eleitoral do Reino Martyniano (STERM), previsto no Artigo 34 do Ato Legislativo nº 04/2026.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> A validade das deliberações parlamentares depende cumulativamente de instalação regular em ata, publicidade oficial e sanção soberana expressa (&#39;O Rei consente&#39;).
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/AL.04.2026" class="diploma-link">AL.04.2026 · Ato Legislativo nº 04/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.05.2026" class="diploma-link">AL.05.2026 · Ato Legislativo nº 05/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-4" class="livro-sec" data-busca="organização judiciária, cortes martynianas e direito registral disciplinadas pelo ato legislativo nº 04/2026, as cortes martynianas exercem a jurisdição ordinária e constitucional por delegação soberana da coroa, cabendo-lhes dirimir litígios entre cidadãos, apreciar a compatibilidade material das normas infraconstitucionais com a cf.2026 e salvaguardar a segurança jurídica. o ato legislativo nº 07/2026 extinguiu a antiga denominação de soberano cartório nacional, revogou o decreto real nº 02/2026 e instituiu a autoridade real de registros e fé pública, estruturada organicamente em cinco ofícios reais especializados. o diploma convalidou expressamente todos os atos e registros pretéritos e fixou o prazo de noventa dias para a regularização institucional pelo estado. todo registro lavrado sob a antiga nomenclatura cartorária goza de plena convalidação legal por força do al.07/2026, produzindo efeitos erga omnes mediante verificação do código de autenticação e resumo sha-256. al.04.2026 al.07.2026">
+      <div class="livro-num">Livro IV</div>
+      <h2 class="livro-h2">Organização Judiciária, Cortes Martynianas e Direito Registral</h2>
+      
+        <h3 class="sub-doutrina">1. Jurisdição das Cortes Martynianas</h3>
+        <p>Disciplinadas pelo Ato Legislativo nº 04/2026, as Cortes Martynianas exercem a jurisdição ordinária e constitucional por delegação soberana da Coroa, cabendo-lhes dirimir litígios entre cidadãos, apreciar a compatibilidade material das normas infraconstitucionais com a CF.2026 e salvaguardar a segurança jurídica.</p>
+      
+        <h3 class="sub-doutrina">2. Autoridade Real de Registros e Fé Pública e os Cinco Ofícios</h3>
+        <p>O Ato Legislativo nº 07/2026 extinguiu a antiga denominação de Soberano Cartório Nacional, revogou o Decreto Real nº 02/2026 e instituiu a Autoridade Real de Registros e Fé Pública, estruturada organicamente em cinco Ofícios Reais especializados. O diploma convalidou expressamente todos os atos e registros pretéritos e fixou o prazo de noventa dias para a regularização institucional pelo Estado.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> Todo registro lavrado sob a antiga nomenclatura cartorária goza de plena convalidação legal por força do AL.07/2026, produzindo efeitos erga omnes mediante verificação do código de autenticação e resumo SHA-256.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/AL.04.2026" class="diploma-link">AL.04.2026 · Ato Legislativo nº 04/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.07.2026" class="diploma-link">AL.07.2026 · ATO LEGISLATIVO Nº 07/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-5" class="livro-sec" data-busca="direito civil institucional, tipicidade tributária e recepção normativa o ato legislativo nº 08/2026 estabelece o estatuto geral das pessoas jurídicas e entes despersonalizados no reino martyniano, regulando sua tipologia, constituição, classificação e extinção. fixa ainda o regime de responsabilidade pessoal dos administradores por atos ilícitos ou abuso de finalidade, disciplinando os pressupostos legais da desconsideração da personalidade jurídica. o mesmo ato legislativo nº 08/2026 consagra o princípio da tipicidade tributária unificada (revogando o antigo decreto-lei nº 09.01/2026), vedando a exigência de exação sem lei formal estrita. paralelamente, o ato legislativo nº 06/2026 regula a recepção condicionada do acervo normativo anterior à reforma de 2026, sanando defeitos históricos de numeração e condicionando a vigência pretérita à compatibilidade constitucional. na interpretação tributária e societária, aplica-se a estrita legalidade (al.08/2026); quanto às normas anteriores a 2026, o intérprete deve verificar previamente se foram recepcionadas nos termos do al.06/2026. al.06.2026 al.08.2026">
+      <div class="livro-num">Livro V</div>
+      <h2 class="livro-h2">Direito Civil Institucional, Tipicidade Tributária e Recepção Normativa</h2>
+      
+        <h3 class="sub-doutrina">1. Pessoas Jurídicas, Responsabilidade e Desconsideração</h3>
+        <p>O Ato Legislativo nº 08/2026 estabelece o estatuto geral das pessoas jurídicas e entes despersonalizados no Reino Martyniano, regulando sua tipologia, constituição, classificação e extinção. Fixa ainda o regime de responsabilidade pessoal dos administradores por atos ilícitos ou abuso de finalidade, disciplinando os pressupostos legais da desconsideração da personalidade jurídica.</p>
+      
+        <h3 class="sub-doutrina">2. Princípio da Tipicidade Tributária Unificada e Recepção Legal</h3>
+        <p>O mesmo Ato Legislativo nº 08/2026 consagra o Princípio da Tipicidade Tributária Unificada (revogando o antigo Decreto-Lei nº 09.01/2026), vedando a exigência de exação sem lei formal estrita. Paralelamente, o Ato Legislativo nº 06/2026 regula a recepção condicionada do acervo normativo anterior à Reforma de 2026, sanando defeitos históricos de numeração e condicionando a vigência pretérita à compatibilidade constitucional.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> Na interpretação tributária e societária, aplica-se a estrita legalidade (AL.08/2026); quanto às normas anteriores a 2026, o intérprete deve verificar previamente se foram recepcionadas nos termos do AL.06/2026.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/AL.06.2026" class="diploma-link">AL.06.2026 · Ato Legislativo nº 06/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/AL.08.2026" class="diploma-link">AL.08.2026 · ATO LEGISLATIVO Nº 08/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-6" class="livro-sec" data-busca="direito documental v2.0, defesa civil e comunicação pública pelo decreto real nº 21/2026, a forma do ato oficial integra a própria substância de sua autoridade. o padrão documental v2.0 exige papel marfim, tinta ferro-gálica, tipografia eb garamond e playfair display servidas localmente, alinhamento à esquerda sem hifenização ou travessão no corpo, assinatura do soberano (requisito essencial de validade sob pena de nulidade, artigo 6º), chancela da coroa, código de barras e resumo criptográfico sha-256. completam a ordem institucional o decreto real nº 26/2026, que institui o comissariado real para crises e defesa civil (crcdc) para resposta coordenada a emergências, e o decreto real nº 28/2026, que cria a corporação martyniana de radiodifusão (cmr) como veículo oficial de comunicação, cultura e difusão institucional do reino. conforme o artigo 6º do dr.21/2026, é nulo de pleno direito qualquer suposto ato oficial que careça da assinatura soberana e do registro correspondente no diário oficial. dr.21.2026 dr.26.2026 dr.28.2026">
+      <div class="livro-num">Livro VI</div>
+      <h2 class="livro-h2">Direito Documental v2.0, Defesa Civil e Comunicação Pública</h2>
+      
+        <h3 class="sub-doutrina">1. Forma Substancial e Requisitos de Validade Documental (DR.21/2026)</h3>
+        <p>Pelo Decreto Real nº 21/2026, a forma do ato oficial integra a própria substância de sua autoridade. O Padrão Documental v2.0 exige papel marfim, tinta ferro-gálica, tipografia EB Garamond e Playfair Display servidas localmente, alinhamento à esquerda sem hifenização ou travessão no corpo, assinatura do Soberano (requisito essencial de validade sob pena de nulidade, Artigo 6º), chancela da Coroa, código de barras e resumo criptográfico SHA-256.</p>
+      
+        <h3 class="sub-doutrina">2. Defesa Civil (CRCDC) e Radiodifusão Pública (CMR)</h3>
+        <p>Completam a ordem institucional o Decreto Real nº 26/2026, que institui o Comissariado Real para Crises e Defesa Civil (CRCDC) para resposta coordenada a emergências, e o Decreto Real nº 28/2026, que cria a Corporação Martyniana de Radiodifusão (CMR) como veículo oficial de comunicação, cultura e difusão institucional do Reino.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> Conforme o Artigo 6º do DR.21/2026, é nulo de pleno direito qualquer suposto ato oficial que careça da assinatura soberana e do registro correspondente no Diário Oficial.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/DR.21.2026" class="diploma-link">DR.21.2026 · Decreto Real nº 21/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.26.2026" class="diploma-link">DR.26.2026 · DECRETO REAL N.º 26/2026</a>
+          
+        
+          
+          
+            <a href="../diario-oficial/DR.28.2026" class="diploma-link">DR.28.2026 · DECRETO REAL Nº 28/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <section id="livro-7" class="livro-sec" data-busca="atos normativos recentemente sancionados diplomas sancionados após a consolidação sistemática, plenamente vigentes desde a publicação oficial. aplicam-se conforme a hierarquia da cf.2026 e do dr.21/2026. al.03.2026">
+      <div class="livro-num">Livro VII</div>
+      <h2 class="livro-h2">Atos Normativos Recentemente Sancionados</h2>
+      
+        <h3 class="sub-doutrina">1. Incorporação Contínua</h3>
+        <p>Diplomas sancionados após a consolidação sistemática, plenamente vigentes desde a publicação oficial.</p>
+      
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> Aplicam-se conforme a hierarquia da CF.2026 e do DR.21/2026.
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        
+          
+          
+            <a href="../diario-oficial/AL.03.2026" class="diploma-link">AL.03.2026 · Ato Legislativo nº 03/2026</a>
+          
+        
+      </div>
+    </section>
+    
+    <div style="text-align:center; padding-top:18px; color:#8a6a1e; font-size:14px;">
+      Registre-se, Publique-se e Cumpra-se · Compêndio Oficial Consolidado (17 Atos Vigentes)
+    </div>
+  </main>
 </div>
-
-<div id="listaLivros">
-  
-  <article id="livro-1" class="livro-bloco" data-busca="ordem constitucional, soberania e identidade nacional o reino martyniano constitui-se como microestado paraestatal soberano regido pela constituição de 2026 (texto único reconciliado), fundado na unidade do poder de estado e nos princípios de sabedoria, força e fé. a antiga denominação estadual foi definitivamente extinta, consolidando-se o nome dinástico de sua majestade real, kauan martynius rex i, bem como o brasão da coroa de estado e o estandarte real como símbolos oficiais exclusivos. para cidadãos e estrangeiros: a constituição é a norma suprema do reino; nenhum ato administrativo ou símbolo que utilize a antiga denominação extinta possui validade jurídica. a hierarquia dos símbolos nacionais distingue o brasão da coroa (atos legislativos e de identidade) dos selos de estado, justiça e diplomacia. cf.2026 al.01.2026 al.02.2026 dr.22.2026 dr.27.2026">
-    <div class="livro-sobre">Livro I</div>
-    <h2 class="livro-titulo">Ordem Constitucional, Soberania e Identidade Nacional</h2>
-    <div class="livro-guia">
-      <p>O Reino Martyniano constitui-se como Microestado Paraestatal Soberano regido pela Constituição de 2026 (Texto Único Reconciliado), fundado na Unidade do Poder de Estado e nos princípios de Sabedoria, Força e Fé. A antiga denominação estadual foi definitivamente extinta, consolidando-se o nome dinástico de Sua Majestade Real, Kauan Martynius Rex I, bem como o Brasão da Coroa de Estado e o Estandarte Real como símbolos oficiais exclusivos.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: a Constituição é a norma suprema do Reino; nenhum ato administrativo ou símbolo que utilize a antiga denominação extinta possui validade jurídica. A hierarquia dos símbolos nacionais distingue o Brasão da Coroa (atos legislativos e de identidade) dos Selos de Estado, Justiça e Diplomacia.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/CF.2026" class="ato-tag" title="CONSTITUIÇÃO DO REINO MARTYNIANO">CF.2026 · CONSTITUIÇÃO DO REINO MARTYNIANO</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.01.2026" class="ato-tag" title="ATO LEGISLATIVO Nº 01/2026">AL.01.2026 · ATO LEGISLATIVO Nº 01/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.02.2026" class="ato-tag" title="Ato Legislativo nº 02/2026">AL.02.2026 · Ato Legislativo nº 02/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.22.2026" class="ato-tag" title="Decreto Real nº 22/2026">DR.22.2026 · Decreto Real nº 22/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.27.2026" class="ato-tag" title="DECRETO REAL Nº 27/2026">DR.27.2026 · DECRETO REAL Nº 27/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-2" class="livro-bloco" data-busca="coroa de estado, conselho e administração ministerial o poder executivo e a alta condução do estado concentram-se na coroa de estado, assessorada diretamente pelo conselho da coroa de estado, pela regência do primeiro-ministro e pelos oito ministérios de estado providos por ato coletivo soberano, que coordenam os 18 ofícios especializados da administração pública martyniana. para cidadãos e estrangeiros: toda demanda administrativa, diplomática, fiscal ou de cidadania tramita perante o ministério e o ofício competente, sob supervisão do conselho da coroa e sanção final de sua majestade real. cf.2026 al.01.2026 dr.23.2026 dr.24.2026 dr.25.2026">
-    <div class="livro-sobre">Livro II</div>
-    <h2 class="livro-titulo">Coroa de Estado, Conselho e Administração Ministerial</h2>
-    <div class="livro-guia">
-      <p>O Poder Executivo e a alta condução do Estado concentram-se na Coroa de Estado, assessorada diretamente pelo Conselho da Coroa de Estado, pela Regência do Primeiro-Ministro e pelos Oito Ministérios de Estado providos por ato coletivo soberano, que coordenam os 18 Ofícios especializados da administração pública martyniana.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: toda demanda administrativa, diplomática, fiscal ou de cidadania tramita perante o Ministério e o Ofício competente, sob supervisão do Conselho da Coroa e sanção final de Sua Majestade Real.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/CF.2026" class="ato-tag" title="CONSTITUIÇÃO DO REINO MARTYNIANO">CF.2026 · CONSTITUIÇÃO DO REINO MARTYNIANO</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.01.2026" class="ato-tag" title="ATO LEGISLATIVO Nº 01/2026">AL.01.2026 · ATO LEGISLATIVO Nº 01/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.23.2026" class="ato-tag" title="Decreto Real nº 23/2026">DR.23.2026 · Decreto Real nº 23/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.24.2026" class="ato-tag" title="Decreto Real nº 24/2026">DR.24.2026 · Decreto Real nº 24/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.25.2026" class="ato-tag" title="Decreto Real nº 25/2026">DR.25.2026 · Decreto Real nº 25/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-3" class="livro-bloco" data-busca="parlamento, processo legislativo e direito eleitoral a representação política e a deliberação legislativa estruturam-se por meio do senado real, da câmara dos comuns e do tribunato dos povos, regidos pelo direito eleitoral martyniano, que institui o colégio eleitoral, os requisitos de alistamento e as garantias do sufrágio. para cidadãos e estrangeiros: cidadãos regularmente registrados no estado digital participam da vida cívica e eleitoral conforme as regras de elegibilidade; visitantes estrangeiros podem acompanhar livremente as pautas e deliberações públicas no diário oficial. al.04.2026 al.05.2026">
-    <div class="livro-sobre">Livro III</div>
-    <h2 class="livro-titulo">Parlamento, Processo Legislativo e Direito Eleitoral</h2>
-    <div class="livro-guia">
-      <p>A representação política e a deliberação legislativa estruturam-se por meio do Senado Real, da Câmara dos Comuns e do Tribunato dos Povos, regidos pelo Direito Eleitoral Martyniano, que institui o colégio eleitoral, os requisitos de alistamento e as garantias do sufrágio.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: cidadãos regularmente registrados no Estado Digital participam da vida cívica e eleitoral conforme as regras de elegibilidade; visitantes estrangeiros podem acompanhar livremente as pautas e deliberações públicas no Diário Oficial.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/AL.04.2026" class="ato-tag" title="Ato Legislativo nº 04/2026">AL.04.2026 · Ato Legislativo nº 04/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.05.2026" class="ato-tag" title="Ato Legislativo nº 05/2026">AL.05.2026 · Ato Legislativo nº 05/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-4" class="livro-bloco" data-busca="justiça, cortes martynianas e autoridade de fé pública a função jurisdicional é exercida pelas cortes martynianas com independência técnica e aplicação estrita da constituição e das leis vigentes. no âmbito registral, a antiga denominação de soberano cartório nacional foi extinta, instituindo-se a autoridade real responsável pelo registro oficial, autenticação criptográfica e fé pública. para cidadãos e estrangeiros: qualquer certidão, ato publicado ou documento oficial emitido pelo estado digital possui código de autenticação e resumo sha-256 verificáveis publicamente na página de validação do portal. al.04.2026 al.07.2026">
-    <div class="livro-sobre">Livro IV</div>
-    <h2 class="livro-titulo">Justiça, Cortes Martynianas e Autoridade de Fé Pública</h2>
-    <div class="livro-guia">
-      <p>A função jurisdicional é exercida pelas Cortes Martynianas com independência técnica e aplicação estrita da Constituição e das leis vigentes. No âmbito registral, a antiga denominação de Soberano Cartório Nacional foi extinta, instituindo-se a Autoridade Real responsável pelo registro oficial, autenticação criptográfica e fé pública.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: qualquer certidão, ato publicado ou documento oficial emitido pelo Estado Digital possui código de autenticação e resumo SHA-256 verificáveis publicamente na página de Validação do Portal.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/AL.04.2026" class="ato-tag" title="Ato Legislativo nº 04/2026">AL.04.2026 · Ato Legislativo nº 04/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.07.2026" class="ato-tag" title="ATO LEGISLATIVO Nº 07/2026">AL.07.2026 · ATO LEGISLATIVO Nº 07/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-5" class="livro-bloco" data-busca="pessoas jurídicas, associações e recepção normativa o ordenamento disciplina a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas públicas e privadas no reino martyniano. quanto às normas anteriores à reforma institucional de 2026, aplica-se o regime de recepção condicionada: permanecem vigentes apenas naquilo que for materialmente compatível com a nova constituição. para cidadãos e estrangeiros: entidades, instituições científicas, fundações ou associações que desejem operar sob jurisdição martyniana devem observar os requisitos formais de registro e classificação previstos no ato legislativo nº 08/2026. al.06.2026 al.08.2026">
-    <div class="livro-sobre">Livro V</div>
-    <h2 class="livro-titulo">Pessoas Jurídicas, Associações e Recepção Normativa</h2>
-    <div class="livro-guia">
-      <p>O ordenamento disciplina a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas públicas e privadas no Reino Martyniano. Quanto às normas anteriores à Reforma Institucional de 2026, aplica-se o regime de recepção condicionada: permanecem vigentes apenas naquilo que for materialmente compatível com a nova Constituição.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: entidades, instituições científicas, fundações ou associações que desejem operar sob jurisdição martyniana devem observar os requisitos formais de registro e classificação previstos no Ato Legislativo nº 08/2026.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/AL.06.2026" class="ato-tag" title="Ato Legislativo nº 06/2026">AL.06.2026 · Ato Legislativo nº 06/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/AL.08.2026" class="ato-tag" title="ATO LEGISLATIVO Nº 08/2026">AL.08.2026 · ATO LEGISLATIVO Nº 08/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-6" class="livro-bloco" data-busca="padrão documental v2.0, defesa civil e radiodifusão todo ato oficial publicado no diário oficial obedece ao padrão documental v2.0 (papel marfim, tinta ferro-gálica, tipografia eb garamond e playfair display, assinatura soberana e código de rastreio). integram ainda a estrutura protetiva e comunicacional do estado o comissariado real para crises e defesa civil (crcdc) e a corporação martyniana de radiodifusão (cmr). para cidadãos e estrangeiros: a publicação simultânea no diário oficial e em pdf autenticado garante segurança jurídica; comunicados oficiais de emergência e pronunciamentos institucionais são veiculados pelos canais da cmr e do crcdc. dr.21.2026 dr.26.2026 dr.28.2026">
-    <div class="livro-sobre">Livro VI</div>
-    <h2 class="livro-titulo">Padrão Documental v2.0, Defesa Civil e Radiodifusão</h2>
-    <div class="livro-guia">
-      <p>Todo ato oficial publicado no Diário Oficial obedece ao Padrão Documental v2.0 (papel marfim, tinta ferro-gálica, tipografia EB Garamond e Playfair Display, assinatura soberana e código de rastreio). Integram ainda a estrutura protetiva e comunicacional do Estado o Comissariado Real para Crises e Defesa Civil (CRCDC) e a Corporação Martyniana de Radiodifusão (CMR).</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Para cidadãos e estrangeiros: a publicação simultânea no Diário Oficial e em PDF autenticado garante segurança jurídica; comunicados oficiais de emergência e pronunciamentos institucionais são veiculados pelos canais da CMR e do CRCDC.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/DR.21.2026" class="ato-tag" title="Decreto Real nº 21/2026">DR.21.2026 · Decreto Real nº 21/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.26.2026" class="ato-tag" title="DECRETO REAL N.º 26/2026">DR.26.2026 · DECRETO REAL N.º 26/2026</a>
-        
-      
-        
-        
-          <a href="../diario-oficial/DR.28.2026" class="ato-tag" title="DECRETO REAL Nº 28/2026">DR.28.2026 · DECRETO REAL Nº 28/2026</a>
-        
-      
-    </div>
-  </article>
-  
-  <article id="livro-7" class="livro-bloco" data-busca="atos normativos recentemente sancionados reúne os diplomas legislativos e decretos sancionados após a consolidação temática inicial, plenamente vigentes a partir de sua publicação no diário oficial. consulte diretamente cada ato abaixo para verificar suas disposições específicas. al.03.2026">
-    <div class="livro-sobre">Livro VII</div>
-    <h2 class="livro-titulo">Atos Normativos Recentemente Sancionados</h2>
-    <div class="livro-guia">
-      <p>Reúne os diplomas legislativos e decretos sancionados após a consolidação temática inicial, plenamente vigentes a partir de sua publicação no Diário Oficial.</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> Consulte diretamente cada ato abaixo para verificar suas disposições específicas.
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      
-        
-        
-          <a href="../diario-oficial/AL.03.2026" class="ato-tag" title="Ato Legislativo nº 03/2026">AL.03.2026 · Ato Legislativo nº 03/2026</a>
-        
-      
-    </div>
-  </article>
-  
-</div>
-
 <script>
-function filtrarCompendio() {
-  const q = document.getElementById('filtroCompendio').value.toLowerCase().trim();
-  document.querySelectorAll('.livro-bloco').forEach(el => {
-    const txt = el.getAttribute('data-busca') || '';
-    el.style.display = (!q || txt.includes(q)) ? 'block' : 'none';
+function filtrarTratado() {
+  const q = document.getElementById('buscaTratado').value.toLowerCase().trim();
+  document.querySelectorAll('.livro-sec').forEach(el => {
+    el.style.display = (!q || (el.getAttribute('data-busca') || '').includes(q)) ? 'block' : 'none';
   });
 }
 </script>
-
-
-    <div class="rodape-ato">
-      <div>Gazeta do Reino Martyniano · Diário Oficial</div>
-      <div>Compêndio do Direito Martyniano · 17 Atos Consolidados</div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <img src="../static/brasao_transparente.png" class="mini" alt="Brasão">
-      <span>Reino <b>Martyniano</b></span>
-    </div>
-    <p>© 2026 Reino Martyniano · Microestado Paraestatal Soberano · Sabedoria, Força e Fé</p>
-  </div>
-</footer>
 </body>
 </html>

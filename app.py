@@ -175,61 +175,11 @@ def _data_por_extenso(valor):
 def compendio_direito():
     atos = atos_publicados()
     mapa_atos = {a.get("designador"): a for a in atos}
-    livros = [
-        {
-            "id": "livro-1", "numero": "Livro I", "curto": "Ordem Constitucional e Soberania",
-            "titulo": "Ordem Constitucional, Soberania e Identidade Nacional",
-            "resumo": "O Reino Martyniano constitui-se como Microestado Paraestatal Soberano regido pela Constituição de 2026 (Texto Único Reconciliado), fundado na Unidade do Poder de Estado e nos princípios de Sabedoria, Força e Fé. A antiga denominação estadual foi definitivamente extinta, consolidando-se o nome dinástico de Sua Majestade Real, Kauan Martynius Rex I, bem como o Brasão da Coroa de Estado e o Estandarte Real como símbolos oficiais exclusivos.",
-            "pratica": "Para cidadãos e estrangeiros: a Constituição é a norma suprema do Reino; nenhum ato administrativo ou símbolo que utilize a antiga denominação extinta possui validade jurídica. A hierarquia dos símbolos nacionais distingue o Brasão da Coroa (atos legislativos e de identidade) dos Selos de Estado, Justiça e Diplomacia.",
-            "atos": ["CF.2026", "AL.01.2026", "AL.02.2026", "DR.22.2026", "DR.27.2026"],
-        },
-        {
-            "id": "livro-2", "numero": "Livro II", "curto": "Coroa e Administração Ministerial",
-            "titulo": "Coroa de Estado, Conselho e Administração Ministerial",
-            "resumo": "O Poder Executivo e a alta condução do Estado concentram-se na Coroa de Estado, assessorada diretamente pelo Conselho da Coroa de Estado, pela Regência do Primeiro-Ministro e pelos Oito Ministérios de Estado providos por ato coletivo soberano, que coordenam os 18 Ofícios especializados da administração pública martyniana.",
-            "pratica": "Para cidadãos e estrangeiros: toda demanda administrativa, diplomática, fiscal ou de cidadania tramita perante o Ministério e o Ofício competente, sob supervisão do Conselho da Coroa e sanção final de Sua Majestade Real.",
-            "atos": ["CF.2026", "AL.01.2026", "DR.23.2026", "DR.24.2026", "DR.25.2026"],
-        },
-        {
-            "id": "livro-3", "numero": "Livro III", "curto": "Parlamento e Direito Eleitoral",
-            "titulo": "Parlamento, Processo Legislativo e Direito Eleitoral",
-            "resumo": "A representação política e a deliberação legislativa estruturam-se por meio do Senado Real, da Câmara dos Comuns e do Tribunato dos Povos, regidos pelo Direito Eleitoral Martyniano, que institui o colégio eleitoral, os requisitos de alistamento e as garantias do sufrágio.",
-            "pratica": "Para cidadãos e estrangeiros: cidadãos regularmente registrados no Estado Digital participam da vida cívica e eleitoral conforme as regras de elegibilidade; visitantes estrangeiros podem acompanhar livremente as pautas e deliberações públicas no Diário Oficial.",
-            "atos": ["AL.04.2026", "AL.05.2026"],
-        },
-        {
-            "id": "livro-4", "numero": "Livro IV", "curto": "Justiça, Cortes e Fé Pública",
-            "titulo": "Justiça, Cortes Martynianas e Autoridade de Fé Pública",
-            "resumo": "A função jurisdicional é exercida pelas Cortes Martynianas com independência técnica e aplicação estrita da Constituição e das leis vigentes. No âmbito registral, a antiga denominação de Soberano Cartório Nacional foi extinta, instituindo-se a Autoridade Real responsável pelo registro oficial, autenticação criptográfica e fé pública.",
-            "pratica": "Para cidadãos e estrangeiros: qualquer certidão, ato publicado ou documento oficial emitido pelo Estado Digital possui código de autenticação e resumo SHA-256 verificáveis publicamente na página de Validação do Portal.",
-            "atos": ["AL.04.2026", "AL.07.2026"],
-        },
-        {
-            "id": "livro-5", "numero": "Livro V", "curto": "Pessoas Jurídicas e Recepção Legal",
-            "titulo": "Pessoas Jurídicas, Associações e Recepção Normativa",
-            "resumo": "O ordenamento disciplina a tipologia, a constituição, a classificação e a extinção das pessoas jurídicas públicas e privadas no Reino Martyniano. Quanto às normas anteriores à Reforma Institucional de 2026, aplica-se o regime de recepção condicionada: permanecem vigentes apenas naquilo que for materialmente compatível com a nova Constituição.",
-            "pratica": "Para cidadãos e estrangeiros: entidades, instituições científicas, fundações ou associações que desejem operar sob jurisdição martyniana devem observar os requisitos formais de registro e classificação previstos no Ato Legislativo nº 08/2026.",
-            "atos": ["AL.06.2026", "AL.08.2026"],
-        },
-        {
-            "id": "livro-6", "numero": "Livro VI", "curto": "Padrão Documental, Defesa e Imprensa",
-            "titulo": "Padrão Documental v2.0, Defesa Civil e Radiodifusão",
-            "resumo": "Todo ato oficial publicado no Diário Oficial obedece ao Padrão Documental v2.0 (papel marfim, tinta ferro-gálica, tipografia EB Garamond e Playfair Display, assinatura soberana e código de rastreio). Integram ainda a estrutura protetiva e comunicacional do Estado o Comissariado Real para Crises e Defesa Civil (CRCDC) e a Corporação Martyniana de Radiodifusão (CMR).",
-            "pratica": "Para cidadãos e estrangeiros: a publicação simultânea no Diário Oficial e em PDF autenticado garante segurança jurídica; comunicados oficiais de emergência e pronunciamentos institucionais são veiculados pelos canais da CMR e do CRCDC.",
-            "atos": ["DR.21.2026", "DR.26.2026", "DR.28.2026"],
-        },
-    ]
-    # Incorporar automaticamente novos atos publicados ainda nao listados nos livros acima
-    vinculados = {d for l in livros for d in l["atos"]}
+    livros = ler(os.path.join(DATA, 'compendio_doutrina.json'), [])
+    vinculados = {d for l in livros for d in l.get("atos", [])}
     novos = [a["designador"] for a in atos if a.get("designador") not in vinculados]
     if novos:
-        livros.append({
-            "id": "livro-7", "numero": "Livro VII", "curto": "Atos Complementares Recentes",
-            "titulo": "Atos Normativos Recentemente Sancionados",
-            "resumo": "Reúne os diplomas legislativos e decretos sancionados após a consolidação temática inicial, plenamente vigentes a partir de sua publicação no Diário Oficial.",
-            "pratica": "Consulte diretamente cada ato abaixo para verificar suas disposições específicas.",
-            "atos": novos,
-        })
+        livros.append({"id": "livro-7", "numero": "Livro VII", "curto": "Atos Recentes", "titulo": "Atos Normativos Recentemente Sancionados", "secoes": [{"subtitulo": "1. Incorporação Contínua", "texto": "Diplomas sancionados após a consolidação sistemática, plenamente vigentes desde a publicação oficial."}], "hermeneutica": "Aplicam-se conforme a hierarquia da CF.2026 e do DR.21/2026.", "atos": novos})
     return render_template('compendio.html', est=ler_estado(), livros=livros, mapa_atos=mapa_atos, total_atos=len(atos))
 
 def _render_diario_secao(slug='todos'):

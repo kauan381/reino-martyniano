@@ -1,69 +1,122 @@
-{% extends "_base_institucional.html" %}
-{% block titulo %}Compêndio do Direito Martyniano — Diário Oficial{% endblock %}
-{% block descricao %}Guia Legislativo Oficial do Reino Martyniano: síntese explicativa do ordenamento jurídico para cidadãos, autoridades e estrangeiros.{% endblock %}
-{% block secao %}Diário Oficial · Compêndio Legislativo{% endblock %}
-{% block h1 %}Compêndio do Direito Martyniano{% endblock %}
-{% block linha_fina %}Guia Legislativo Oficial e Síntese Sistemática do Ordenamento Jurídico Vigente — destinado a cidadãos, autoridades da Coroa e visitantes estrangeiros.{% endblock %}
-
-{% block corpo %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compêndio do Direito Martyniano — Tratado Sistemático Oficial</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <style>
-  .comp-busca { width: 100%; padding: 12px 16px; border: 1.5px solid #b08d42; border-radius: 6px; background: #fffdf9; color: #1c1a18; font-family: inherit; font-size: 16px; margin-bottom: 18px; }
-  .comp-indice { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; padding-bottom: 16px; border-bottom: 1px solid rgba(176,141,66,0.35); }
-  .comp-pill { padding: 6px 13px; border: 1px solid #b08d42; border-radius: 4px; text-decoration: none; color: #10213a; font-size: 13.5px; font-weight: 600; background: #faf6ef; }
-  .comp-pill:hover { background: #10213a; color: #f5f0eb; }
-  .livro-bloco { background: #fffdf9; border: 1px solid rgba(176,141,66,0.42); border-left: 4px solid #10213a; border-radius: 6px; padding: 22px 24px; margin-bottom: 24px; }
-  .livro-sobre { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; margin-bottom: 4px; }
-  .livro-titulo { font-size: 22px; color: #10213a; margin: 0 0 12px 0; }
-  .livro-guia p { margin: 0 0 12px 0; line-height: 1.65; color: #1c1a18; text-align: left; }
-  .caixa-pratica { background: #f5f0eb; border: 1px solid rgba(176,141,66,0.35); border-radius: 5px; padding: 14px 16px; margin: 14px 0; }
-  .caixa-pratica strong { color: #10213a; }
-  .atos-vinc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(176,141,66,0.45); align-items: center; }
-  .ato-tag { display: inline-block; padding: 5px 11px; background: #10213a; color: #f5f0eb; text-decoration: none; border-radius: 4px; font-size: 13px; }
-  .ato-tag:hover { background: #8a6a1e; }
+  @font-face { font-family: 'EB Garamond'; src: local('EB Garamond'), local('Garamond'), local('Georgia'); }
+  @font-face { font-family: 'Playfair Display'; src: local('Playfair Display'), local('Georgia'); }
+  body.tratado-body { background: #ede6dc; color: #1c1a18; font-family: 'EB Garamond', Georgia, serif; margin: 0; }
+  .tratado-wrap { max-width: 1320px; margin: 28px auto 60px; padding: 0 22px; display: grid; grid-template-columns: 290px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 960px) { .tratado-wrap { grid-template-columns: 1fr; } }
+
+  .sumario-lateral {
+    position: sticky; top: 20px; background: #f5f0eb; border: 1px solid #b08d42;
+    border-top: 4px solid #10213a; padding: 20px; box-shadow: 0 8px 24px rgba(16,33,58,0.08);
+  }
+  .sumario-titulo { font-family: 'Playfair Display', Georgia, serif; font-size: 16px; color: #10213a; font-weight: 700; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid #b08d42; }
+  .sumario-busca { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #b08d42; background: #fffdf9; color: #1c1a18; font-family: inherit; font-size: 14px; margin-bottom: 14px; }
+  .sumario-lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sumario-lista a { text-decoration: none; color: #1c1a18; font-size: 14.5px; line-height: 1.35; display: block; padding: 5px 8px; border-left: 2px solid transparent; }
+  .sumario-lista a:hover { color: #10213a; border-left-color: #b08d42; background: rgba(176,141,66,0.10); }
+  .sumario-lista small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; }
+
+  .folha-tratado {
+    background: #f5f0eb; border: 1px solid #c9b382; padding: 44px 52px;
+    box-shadow: 0 12px 36px rgba(16,33,58,0.10);
+  }
+  @media (max-width: 720px) { .folha-tratado { padding: 26px 20px; } }
+  .cab-coroa { text-align: center; padding-bottom: 24px; margin-bottom: 32px; border-bottom: 2px solid #b08d42; }
+  .cab-coroa img { height: 96px; margin-bottom: 10px; }
+  .cab-orgao { font-size: 12.5px; letter-spacing: 4px; text-transform: uppercase; color: #b08d42; font-weight: 700; }
+  .cab-cartorio { font-size: 11px; letter-spacing: 2.6px; text-transform: uppercase; color: #8a6a1e; margin-top: 4px; }
+  .cab-h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; color: #10213a; margin: 14px 0 8px; font-weight: 700; }
+  .cab-ementa { font-style: italic; font-size: 16.5px; color: #8a6a1e; max-width: 760px; margin: 0 auto; line-height: 1.5; }
+
+  .prolegomenos { background: #faf6ef; border-left: 3px solid #b08d42; padding: 18px 22px; margin-bottom: 34px; font-size: 17px; line-height: 1.7; text-align: left; }
+  .livro-sec { margin-bottom: 44px; padding-bottom: 32px; border-bottom: 1px solid rgba(176,141,66,0.45); }
+  .livro-num { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #8a6a1e; font-weight: 700; }
+  .livro-h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; color: #10213a; margin: 4px 0 16px; }
+  .sub-doutrina { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: #10213a; margin: 20px 0 8px; font-weight: 700; }
+  .livro-sec p { font-size: 17.5px; line-height: 1.72; color: #1c1a18; margin: 0 0 14px; text-align: left; hyphens: none; }
+  .nota-juris { background: #eee6d8; border: 1px solid #c9b382; padding: 15px 18px; margin: 16px 0; font-size: 16.5px; line-height: 1.65; }
+  .nota-juris strong { color: #10213a; }
+  .diplomas-box { margin-top: 18px; padding-top: 12px; border-top: 1px dashed #b08d42; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .diploma-link { display: inline-block; padding: 5px 11px; background: #10213a; color: #f5f0eb; text-decoration: none; font-size: 13.5px; border-radius: 3px; }
+  .diploma-link:hover { background: #8a6a1e; }
 </style>
+</head>
+<body class="tratado-body">
+<header class="topbar">
+  <div class="logo"><img src="/static/brasao_transparente.png" class="mini" alt="Brasão"> Reino <span>Martyniano</span></div>
+  <nav>
+    <a href="/">Início</a>
+    <a href="/quem-somos">Quem somos</a>
+    <a href="/a-monarquia">A Monarquia</a>
+    <a href="/o-microestado">O Microestado</a>
+    <a href="/diario-oficial">Diário Oficial</a>
+    <a href="/compendio">Compêndio</a>
+  </nav>
+</header>
 
-<p><strong>Nota Introdutória aos Leitores e Estrangeiros:</strong> Este Compêndio sistematiza o Direito vigente no <strong>Reino Martyniano</strong> após a Reforma Institucional de 2026. Em vez de exigir a leitura isolada de dezenas de diplomas, cada Livro explica como as instituições funcionam na prática, quais garantias protegem cidadãos e visitantes, e indica os atos oficiais publicados no Diário Oficial.</p>
-
-<input type="text" id="filtroCompendio" class="comp-busca" placeholder="Pesquisar no Compêndio (ex.: cidadania, estrangeiros, ministérios, parlamento, cartório, padrão documental)..." oninput="filtrarCompendio()">
-
-<div class="comp-indice">
-  {% for livro in livros %}
-  <a href="#{{ livro.id }}" class="comp-pill">{{ livro.numero }} · {{ livro.curto }}</a>
-  {% endfor %}
-</div>
-
-<div id="listaLivros">
-  {% for livro in livros %}
-  <article id="{{ livro.id }}" class="livro-bloco" data-busca="{{ (livro.titulo ~ ' ' ~ livro.resumo ~ ' ' ~ livro.pratica ~ ' ' ~ (livro.atos|join(' ')))|lower }}">
-    <div class="livro-sobre">{{ livro.numero }}</div>
-    <h2 class="livro-titulo">{{ livro.titulo }}</h2>
-    <div class="livro-guia">
-      <p>{{ livro.resumo }}</p>
-      <div class="caixa-pratica">
-        <strong>Como funciona na prática (Cidadãos e Estrangeiros):</strong> {{ livro.pratica }}
-      </div>
-    </div>
-    <div class="atos-vinc">
-      <span style="font-size:13px; color:#8a6a1e; font-weight:700;">Base Normativa Vigente:</span>
-      {% for desig in livro.atos %}
-        {% set ato_obj = mapa_atos.get(desig) %}
-        {% if ato_obj %}
-          <a href="/diario-oficial/{{ desig }}" class="ato-tag" title="{{ ato_obj.titulo }}">{{ desig }} · {{ ato_obj.titulo }}</a>
-        {% endif %}
+<div class="tratado-wrap">
+  <aside class="sumario-lateral">
+    <div class="sumario-titulo">Índice Sistemático</div>
+    <input type="text" id="buscaTratado" class="sumario-busca" placeholder="Filtrar institutos, artigos ou leis..." oninput="filtrarTratado()">
+    <ul class="sumario-lista">
+      {% for l in livros %}
+      <li><a href="#{{ l.id }}"><small>{{ l.numero }}</small>{{ l.curto }}</a></li>
       {% endfor %}
-    </div>
-  </article>
-  {% endfor %}
-</div>
+    </ul>
+  </aside>
 
+  <main class="folha-tratado">
+    <div class="cab-coroa">
+      <img src="/static/brasao_transparente.png" alt="Brasão da Coroa de Estado">
+      <div class="cab-orgao">Coroa de Estado Martyniana</div>
+      <div class="cab-cartorio">Autoridade Real de Registros e Fé Pública · Diário Oficial</div>
+      <h1 class="cab-h1">Compêndio do Direito Martyniano</h1>
+      <div class="cab-ementa">Tratado Doutrinário, Sistemático e Hermenêutico do Ordenamento Jurídico Vigente após a Reforma Institucional de 2026 — elaborado para o estudo de magistrados, legisladores, cidadãos e pesquisadores estrangeiros.</div>
+    </div>
+
+    <div class="prolegomenos">
+      <strong>Prolegômenos Metodológicos:</strong> O presente Compêndio não constitui mera catalogação cronológica de diplomas, mas a exposição sistemática da dogmática jurídica do <strong>Reino Martyniano</strong>. Cada Livro analisa os fundamentos constitucionais, a arquitetura orgânica, os requisitos formais de validade e a aplicação hermenêutica dos institutos vigentes, vinculando expressamente cada tese doutrinária aos artigos da Constituição (CF.2026), dos Atos Legislativos (AL) e dos Decretos Reais (DR) sancionados por Sua Majestade Real, <strong>Kauan Martynius Rex I</strong>.
+    </div>
+    {% for l in livros %}
+    <section id="{{ l.id }}" class="livro-sec" data-busca="{{ (l.titulo ~ ' ' ~ (l.secoes|map(attribute='texto')|join(' ')) ~ ' ' ~ l.hermeneutica ~ ' ' ~ (l.atos|join(' ')))|lower }}">
+      <div class="livro-num">{{ l.numero }}</div>
+      <h2 class="livro-h2">{{ l.titulo }}</h2>
+      {% for sec in l.secoes %}
+        <h3 class="sub-doutrina">{{ sec.subtitulo }}</h3>
+        <p>{{ sec.texto }}</p>
+      {% endfor %}
+      <div class="nota-juris">
+        <strong>Cânone Hermenêutico e Aplicação Jurisdicional:</strong> {{ l.hermeneutica }}
+      </div>
+      <div class="diplomas-box">
+        <span style="font-size:13.5px; color:#8a6a1e; font-weight:700;">Diplomas Normativos Citados:</span>
+        {% for desig in l.atos %}
+          {% set aobj = mapa_atos.get(desig) %}
+          {% if aobj %}
+            <a href="/diario-oficial/{{ desig }}" class="diploma-link">{{ desig }} · {{ aobj.titulo }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    <div style="text-align:center; padding-top:18px; color:#8a6a1e; font-size:14px;">
+      Registre-se, Publique-se e Cumpra-se · Compêndio Oficial Consolidado ({{ total_atos }} Atos Vigentes)
+    </div>
+  </main>
+</div>
 <script>
-function filtrarCompendio() {
-  const q = document.getElementById('filtroCompendio').value.toLowerCase().trim();
-  document.querySelectorAll('.livro-bloco').forEach(el => {
-    const txt = el.getAttribute('data-busca') || '';
-    el.style.display = (!q || txt.includes(q)) ? 'block' : 'none';
+function filtrarTratado() {
+  const q = document.getElementById('buscaTratado').value.toLowerCase().trim();
+  document.querySelectorAll('.livro-sec').forEach(el => {
+    el.style.display = (!q || (el.getAttribute('data-busca') || '').includes(q)) ? 'block' : 'none';
   });
 }
 </script>
-{% endblock %}
-{% block rodape_nome %}Compêndio do Direito Martyniano · {{ total_atos }} Atos Consolidados{% endblock %}
+</body>
+</html>
