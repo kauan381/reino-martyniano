@@ -273,5 +273,22 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-23T23:43:19",
     "assinatura_numero": "23/2026"
+  },
+  {
+    "designador": "DR.30.2026",
+    "titulo": "DECRETO REAL Nº 30/2026",
+    "ementa": "Dispõe sobre a adoção da identidade visual e do brasão oficial do Comissariado Real para Crises e Defesa Civil (CRCDC), e dá outras providências.",
+    "data": "24/12/2026",
+    "sha256": "85033623e2650bc1ccde9fc695702bda7842423199faa285387c206109c2bc6a",
+    "pagina": "DR.30.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.30.2026.md",
+    "preparado_em": "2026-12-24T15:54:57",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 30/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-24T15:54:57",
+    "assinatura_numero": "24/2026"
   }
 ]
