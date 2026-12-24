@@ -45,3 +45,6 @@ if __name__ == '__main__':
         print('NAO ACHOU %s' % sys.argv[1])
         sys.exit(1)
     print('%s -> %s' % (sys.argv[1], r))
+
+import subprocess
+subprocess.run(["/home/usuario/Projetos/jarvis-core/venv/bin/python", "/home/usuario/Projetos/jarvis-core/atualizar_compendio.py"], check=False)

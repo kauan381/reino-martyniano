@@ -256,5 +256,21 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-19T16:08:55",
     "assinatura_numero": "21/2026"
+  },
+  {
+    "designador": "DR.29.2026",
+    "titulo": "DECRETO REAL Nº 29/2026",
+    "ementa": "Dispõe sobre o estabelecimento do recesso institucional em honra ao Dia de Ação de Graças, classifica os serviços públicos do Reino Martyniano em essenciais e não essenciais, estabelece o regime de plantão e o funcionamento da Administração da Coroa de Estado, e dá outras providências.",
+    "data": "23/12/2026",
+    "sha256": "d4bcaf172e8f6f976a3fac5b2d9ed108f3cc2712c7bc17353949874c20aeebbb",
+    "pagina": "DR.29.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.29.2026.md",
+    "preparado_em": "2026-12-23T23:39:56",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 29/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-23T23:39:56"
   }
 ]
