@@ -47,4 +47,4 @@ if __name__ == '__main__':
     print('%s -> %s' % (sys.argv[1], r))
 
 import subprocess
-subprocess.run(["/home/usuario/Projetos/jarvis-core/venv/bin/python", "/home/usuario/Projetos/jarvis-core/atualizar_compendio.py"], check=False)
+subprocess.Popen(["/home/usuario/Projetos/jarvis-core/venv/bin/python", "/home/usuario/Projetos/jarvis-core/atualizar_compendio.py"], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
