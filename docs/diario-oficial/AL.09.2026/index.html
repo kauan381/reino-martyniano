@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ATO LEGISLATIVO Nº 09/2026 — Diário Oficial do Reino Martyniano</title>
+<style>
+  /* ══ AS FONTES DO PADRÃO DOCUMENTAL (servidas localmente, sem CDN) ══ */
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond.ttf') format('truetype');
+    font-weight:400 700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond-Italic.ttf') format('truetype');
+    font-weight:400 700; font-style:italic; font-display:swap;
+  }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('/static/fontes/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight:400 900; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    /* PADRÃO DOCUMENTAL DO REINO MARTYNIANO — v2.0 (19/10/2026) */
+    --papel:#ffffff;
+    --tinta:#1c1a18;
+    --ouro:#b08d42;
+    --ouro-escuro:#8a6a1e;
+    --azul:#10213a;
+    --marrom:#4a3d28;
+    --carvao:#2a2116;
+    --cinza-assinatura:#6b5a3e;
+    --cinza-pagina:#8a7a5c;
+
+    --site-fundo:#070d1c;
+    --site-texto:#f0f4fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--site-fundo);color:var(--site-texto);
+       font-family:'EB Garamond',Georgia,serif;padding:0 0 70px}
+
+  /* ── A FOLHA DO ATO ─────────────────────────────────────── */
+  .folha-ato{
+    max-width:880px;
+    margin:44px auto 0;
+    background:var(--papel);
+    border-radius:3px;
+    box-shadow:0 3px 26px rgba(0,0,0,.35);
+    padding:56px 68px 64px;
+    color:var(--tinta);
+    hyphens:none;
+    -webkit-hyphens:none;
+    text-align:left;
+  }
+  .folha-ato .filete{
+    height:1px;
+    background:var(--ouro);
+    opacity:.55;
+    margin:0 auto 34px;
+    max-width:760px;
+  }
+
+  /* ── CABEÇA DO ATO ──────────────────────────────────────── */
+  .cabeca-ato{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  /* brasão sem quadro, no alto, centralizado */
+  .cabeca-ato .brasao-ato{
+    width:118px; height:104px;
+    object-fit:contain;
+    display:block; margin:0 auto 22px;
+  }
+  /* país em versaletes espaçados */
+  .cabeca-ato .pais{
+    font-size:13px; font-weight:700;
+    letter-spacing:5px; text-transform:uppercase;
+    color:var(--azul); margin:0 0 12px;
+  }
+  /* tipo de ato em Playfair */
+  .cabeca-ato .tipo-ato{
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700; line-height:1.15;
+    color:var(--azul); margin:0 0 6px;
+    letter-spacing:1px;
+  }
+  /* número em ouro */
+  .cabeca-ato .numero-ato{
+    font-size:13px; font-weight:700;
+    letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--ouro-escuro); margin:0 0 34px;
+  }
+  /* ementa centralizada (regular, como no PDF) */
+  .cabeca-ato .ementa{
+    font-size:15px; line-height:1.65;
+    color:var(--carvao); margin:0 auto; max-width:640px;
+  }
+
+  /* ── BLOCO DE APROVAÇÃO (opcional) ──────────────────────── */
+  .aprovacao{
+    margin:0 0 38px;
+    border-top:1px solid var(--ouro);
+    border-bottom:1px solid var(--ouro);
+  }
+  .aprovacao-linha{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:10px 4px; font-size:13.5px; line-height:1.5;
+  }
+  .aprovacao-linha .casa{color:var(--marrom)}
+  .aprovacao-linha .data{color:var(--azul); font-weight:700; letter-spacing:.4px}
+
+  /* ── CORPO ──────────────────────────────────────────────── */
+  .corpo-ato p{
+    font-size:15.5px; line-height:1.9;
+    margin:0 0 16px;
+    text-align:left;
+    hyphens:none;
+    -webkit-hyphens:none;
+  }
+  /* proclamação ("P R O M U L G A M O S :") */
+  .corpo-ato p.proclamacao{
+    margin:6px 0 16px;
+    font-weight:700;
+  }
+  /* fecho ("Registre-se..." / "O Rei o deseja.") */
+  .corpo-ato p.fecho{
+    text-align:center;
+    font-weight:700;
+    margin:22px 0 0;
+  }
+  /* incisos (I, II, III...) — recuados, como no PDF */
+  .corpo-ato p.inciso{
+    padding-left:32px;
+    margin:0 0 8px;
+  }
+  /* parágrafos (§ 1°, Parágrafo único) — recuados */
+  .corpo-ato p.paragrafo{
+    padding-left:20px;
+  }
+  /* títulos — TÍTULO I, II... */
+  .corpo-ato h2{
+    font-family:'Playfair Display',serif;
+    font-size:18px; font-weight:700; color:var(--ouro-escuro);
+    text-align:center; letter-spacing:.5px;
+    margin:40px 0 16px; line-height:1.35;
+  }
+  /* capítulos — CAPÍTULO I, II... */
+  .corpo-ato h3{
+    font-size:13px; font-weight:700; letter-spacing:1.8px;
+    text-transform:uppercase; color:var(--marrom);
+    margin:28px 0 12px; text-align:center; line-height:1.45;
+  }
+  /* número de artigo em destaque */
+  .corpo-ato p > strong:first-child{color:var(--carvao)}
+  .corpo-ato strong{color:var(--carvao)}
+  .corpo-ato hr{
+    border:0; border-top:1px solid var(--ouro);
+    opacity:.4; margin:34px 0;
+  }
+  /* tabela do anexo (relação de atos recepcionados) */
+  .corpo-ato table.anexo-tabela{
+    width:100%; border-collapse:collapse; margin:6px 0 22px;
+    font-size:12.5px; line-height:1.55; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th,
+  .corpo-ato table.anexo-tabela td{
+    border:1px solid var(--ouro); padding:6px 8px; vertical-align:top; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th{
+    background:#faf6ec; color:var(--ouro-escuro); font-weight:700;
+    letter-spacing:.4px; font-size:11px; text-transform:uppercase;
+  }
+  .corpo-ato table.anexo-tabela td{ color:var(--tinta); }
+
+  /* ── LINK DO PDF DE ARQUIVO ─────────────────────────────── */
+  .baixar-pdf{
+    margin:28px 0 6px; text-align:center; font-size:13px; letter-spacing:.5px;
+  }
+  .baixar-pdf a{
+    color:var(--ouro-escuro, #8a6a1e); text-decoration:none;
+    border-bottom:1px solid rgba(138,106,30,.45); padding-bottom:2px;
+  }
+  .baixar-pdf a:hover{ border-bottom-color:#8a6a1e; }
+
+  /* ── FECHO / ASSINATURA / CHANCELA / CÓDIGO ─────────────── */
+  .fecho-ato{
+    margin-top:54px;
+    text-align:center;
+  }
+  .fecho-ato .cifra{
+    width:88px; height:88px; object-fit:contain;
+    display:block; margin:0 auto 18px;
+  }
+  .fecho-ato .assinatura-imagem{
+    width:230px; height:138px; object-fit:contain;
+    display:block; margin:0 auto 6px;
+  }
+  .fecho-ato .nome{
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:700; color:var(--azul);
+    margin:0 0 4px;
+  }
+  .fecho-ato .cargo{
+    font-size:13px; color:var(--marrom); margin:0 0 22px;
+  }
+  .fecho-ato .assinatura-digital{
+    font-size:12px; line-height:1.7;
+    color:var(--cinza-assinatura); margin:0 0 44px;
+  }
+  .fecho-ato .chancela{
+    width:120px; height:120px; object-fit:contain;
+    display:block; margin:0 auto 10px;
+  }
+  .fecho-ato .rotulo-chancela{
+    font-size:10px; font-weight:700; letter-spacing:2.6px;
+    text-transform:uppercase; color:var(--ouro-escuro);
+    margin:0 0 34px;
+  }
+  .fecho-ato .codigo-barras{
+    display:block; margin:0 auto;
+  }
+  .fecho-ato .codigo-numero{
+    font-size:11px; letter-spacing:2px;
+    color:var(--azul); margin:12px 0 30px;
+    font-family:'EB Garamond',Georgia,serif;
+  }
+  .fecho-ato .registro{
+    font-size:11px; line-height:1.7;
+    color:var(--cinza-assinatura);
+  }
+
+  @media (max-width:760px){
+    .folha-ato{padding:32px 22px 38px; margin-top:22px}
+    .cabeca-ato .tipo-ato{font-size:24px}
+    .corpo-ato p{font-size:14.5px; line-height:1.8}
+    .fecho-ato .assinatura-imagem{width:190px; height:114px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ A FOLHA DO ATO ══════════════ -->
+<div class="folha-ato">
+
+  <div class="filete"></div>
+
+  <!-- CABEÇA -->
+  <header class="cabeca-ato">
+    <img class="brasao-ato" src="../../static/brasao_transparente.png" alt="Brasão de Armas Soberano do Reino Martyniano">
+    <p class="pais">REINO MARTYNIANO</p>
+    <h1 class="tipo-ato">Ato Legislativo</h1>
+    <p class="numero-ato">Nº 09/2026</p>
+    <p class="ementa">Dispõe sobre a instituição, a organização orgânica, as instituições interdependentes e a escala hierárquica privativa dos Carabineiros de Sua Majestade (CSM), harmoniza e absorve as estruturas preexistentes do Reino Martyniano e dá outras providências.</p>
+  </header>
+
+  
+
+  <!-- CORPO -->
+  <div class="corpo-ato">
+<h1>ATO LEGISLATIVO Nº 09/2026</h1>
+<p>Dispõe sobre a instituição, a organização orgânica, as instituições interdependentes e a escala hierárquica privativa dos Carabineiros de Sua Majestade (CSM), harmoniza e absorve as estruturas preexistentes do Reino Martyniano e dá outras providências.</p>
+<p>Nós, Kauan Martynius Rex I, Sua Majestade Real, o Rei Martyniano, pela Graça de Javé Todo-Poderoso e pela vontade do Povo Martyniano, no uso das atribuições que nos confere a Constituição do Reino Martyniano, fazemos saber que o Parlamento decretou e Nós sancionamos o seguinte Ato Legislativo:</p>
+<p>CAPÍTULO I - DA NATUREZA, FINALIDADE E COMANDO SUPREMO</p>
+<p>Art. 1º Ficam instituídos os Carabineiros de Sua Majestade (CSM), instituição unificada de defesa institucional, ordem interna, logística estratégica e socorro civil do Reino Martyniano, diretamente subordinada ao Monarca Reinante.</p>
+<p>Art. 2º Os Carabineiros de Sua Majestade possuem caráter estritamente cívico, administrativo, logístico e protocolar, voltado à preservação da ordem institucional, ao apoio humanitário, à gestão de suprimentos e à proteção patrimonial da Coroa e do Estado Martyniano.</p>
+<p>Art. 3º O Comando Supremo dos Carabineiros de Sua Majestade é privativo, absoluto e indelegável de Sua Majestade Real, o Rei Martyniano, exercido sob o título soberano reservado de Rex de Ordem.</p>
+<p>CAPÍTULO II - DA ESTRUTURA ORGÂNICA DOS RAMOS OPERACIONAIS</p>
+<p>Art. 4º Os Carabineiros de Sua Majestade são estruturados em três ramos operacionais interdependentes, atuando sob comando centralizado:
+I - Corpo Terrestre: encarregado das operações em solo, logística terrestre, engenharia e segurança patrimonial;
+II - Corpo Marítimo Fluvial: encarregado do transporte hídrico, gestão de suprimentos, expedições e logística pesada;
+III - Corpo Aeroespacial: encarregado do monitoramento remoto, telemetria, telecomunicações e defesa cibernética.</p>
+<p>CAPÍTULO III - DAS INSTITUIÇÕES INTERDEPENDENTES</p>
+<p>Art. 5º Integram a engrenagem institucional dos Carabineiros de Sua Majestade, mantendo-se subordinadas diretamente à autoridade soberana do Monarca Reinante, as seguintes instituições interdependentes:
+I - Guarda Nacional Martyniana (GNM): braço de ação interno, reserva mobilizável e força auxiliar direta dos três Corpos;
+II - Carabineiros de Gendarmeria: órgão encarregado da polícia administrativa interna dos Corpos e da preservação da ordem pública e disciplina em todo o Reino;
+III - Brigada Real de Socorristas: órgão encarregado das funções de corpo de bombeiros, defesa civil, resgate e atendimento de primeiros socorros, atuando em articulação operacional com o Comissariado Real para Crises e Defesa Civil (CRCDC), instituído pelo Decreto Real nº 26/2026.</p>
+<p>CAPÍTULO IV - DA ESCALA HIERÁRQUICA PRIVATIVA</p>
+<p>Art. 6º Os Carabineiros de Sua Majestade observarão dinâmica rigorosamente militarizada e disciplinar, ficando expressamente vedado o uso de patentes militares convencionais.</p>
+<p>Art. 7º A escala hierárquica da instituição adota exclusivamente os seguintes círculos e graus hierárquicos, em ordem decrescente de precedência:
+I - Soberania da Coroa (Privativo do Monarca Reinante):
+a) Rex de Ordem;
+II - Alto Comando:
+a) Carabineiro-Mor, na qualidade de Chefe do Estado-Maior e comandante operacional direto imediatamente abaixo do Monarca;
+b) Comendador-Geral, na qualidade de Comandante de Corpo ou de Instituição Interdependente;
+III - Oficiais Intermediários:
+a) Inspetor de Campo;
+b) Chefe de Comando;
+IV - Oficiais de Praças (Graduados Superiores):
+a) Chefe de Protocolo;
+b) Chefe de Esquadra;
+V - Praças:
+a) Carabineiro de 1ª Classe;
+b) Carabineiro;
+c) Cadete-Carabineiro.</p>
+<p>Art. 8º Nenhum título, posto ou denominação estranha aos círculos previstos no artigo anterior poderá ser utilizado, instituído ou conferido no âmbito dos Carabineiros de Sua Majestade.</p>
+<p>CAPÍTULO V - DA BLINDAGEM INSTITUCIONAL, HARMONIZAÇÃO E MEMÓRIA HISTÓRICA</p>
+<p>Art. 9º Os atos constitutivos, regulamentos internos, símbolos e registros administrativos dos Carabineiros de Sua Majestade observarão rigorosamente a nomenclatura oficial do Governo de Sua Majestade e serão lavrados perante a Autoridade Real de Registros e Fé Pública, nos termos do Ato Legislativo nº 07/2026 e do Ato Legislativo nº 08/2026.</p>
+<p>Art. 1º 0. A atuação operacional, logística e patrimonial dos Carabineiros de Sua Majestade circunscreve-se estritamente ao âmbito cultural, protocolar, administrativo, cívico e de apoio humanitário do Reino Martyniano, vedada qualquer interpretação, denominação ou prática que gere conflito com o ordenamento jurídico brasileiro ou com a regularidade das atividades empresariais e patrimoniais da Coroa.</p>
+<p>Art. 1º 1. Em cumprimento ao disposto no Ato Legislativo nº 01/2026 e no Ato Legislativo nº 06/2026, ficam harmonizadas e integradas à nova arquitetura institucional da Coroa as estruturas preexistentes do Reino Martyniano, observando-se o seguinte:
+I - as atribuições operacionais, logísticas e de defesa previstas no Ato Constitucional nº 03/2025 e na Lei Nacional nº 08/2025 ficam absorvidas e reorganizadas sob o regime orgânico dos Carabineiros de Sua Majestade, revogando-se as disposições que estabeleçam patentes militares convencionais ou estruturas incompatíveis com este Ato Legislativo;
+II - o Corpo de Guarda Real e o Serviço Secreto do Reino Martyniano (SSRM) mantêm a integridade de sua honra institucional e regime próprio de confidencialidade e guarda palaciana, operando em regime de harmonização administrativa com os Carabineiros de Sua Majestade sob coordenação do Gabinete de Governança de Sua Majestade;
+III - a Brigada Real de Socorristas atuará em integração técnica com o Comissariado Real para Crises e Defesa Civil (CRCDC), preservadas as disposições do Decreto Real nº 26/2026 e do Decreto Real nº 30/2026.</p>
+<p>Art. 1º 2. Fica consagrado nos anais oficiais e na heráldica dos Carabineiros de Sua Majestade o registro honorífico perpétuo das formações históricas Alvinis Corps e Zenithgrüpp, em reconhecimento aos serviços prestados à formação institucional do Reino Martyniano.</p>
+<p>CAPÍTULO VI - DAS DISPOSIÇÕES FINAIS</p>
+<p>Art. 1º 3. O Carabineiro-Mor, mediante autorização expressa de Sua Majestade Real, expedirá os regulamentos internos de instrução, disciplina, protocolo, uniformes e logística necessários à instalação imediata dos três Corpos e das instituições interdependentes.</p>
+<p>Art. 1º 4. Este Ato Legislativo entra em vigor na data de sua publicação no Diário Oficial do Reino Martyniano, revogadas as disposições em contrário constantes do acervo anterior à Reforma Institucional de 2026.</p>
+<p>Registre-se, Publique-se e Cumpra-se.
+O Rei consente.
+Distrito Real de Kauan-Grado, 26 de dezembro de 2026.</p>
+  </div>
+
+  
+
+  <!-- FECHO -->
+  <footer class="fecho-ato">
+    <img class="cifra" src="../../static/cifra_real_transparente.png" alt="Cifra Real">
+    <img class="assinatura-imagem" src="../../static/assinatura_rei.png" alt="Assinatura de Sua Majestade">
+    <p class="nome">Kauan Martynius Rex I</p>
+    <p class="cargo">Sua Majestade Real, o Rei Martyniano</p>
+    <p class="assinatura-digital">Assinado digitalmente em 26 de dezembro de 2026, em Kauan-Grado<br>Código de autenticação AL092026R441743FBE3<br>SHA-256 441743fbe3e8057bc6303965bc7fb59f…</p>
+    <img class="chancela" src="../../static/chancela_coroa_martyniano.png" alt="Chancela da Coroa">
+    <p class="rotulo-chancela">Chancela da Coroa</p>
+    <svg class="codigo-barras" viewBox="0 0 242.000 48" width="242.000" height="48" role="img" aria-label="Codigo de barras AL092026R441743FBE3" xmlns="http://www.w3.org/2000/svg"><rect x="10.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="13.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="16.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="21.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="23.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="27.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="32.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="36.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="39.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="43.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="45.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="49.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="54.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="58.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="61.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="65.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="69.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="72.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="76.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="81.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="84.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="87.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="89.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="94.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="98.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="103.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="105.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="109.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="111.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="115.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="120.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="124.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="127.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="131.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="134.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="139.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="142.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="144.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="149.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="153.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="155.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="160.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="164.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="168.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="173.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="175.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="179.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="181.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="186.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="190.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="193.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="197.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="201.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="203.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="208.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="213.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="217.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="219.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="224.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="228.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="230.000" y="0" width="2.000" height="48" fill="#1c1a18"/></svg>
+    <p class="codigo-numero">AL092026R441743FBE3</p>
+    <p class="registro">Registrado no Soberano Cartório Nacional do Reino Martyniano · Fé pública · Designador AL.09.2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
