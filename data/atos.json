@@ -324,5 +324,22 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-27T17:58:26",
     "assinatura_numero": "27/2026"
+  },
+  {
+    "designador": "DR.32.2026",
+    "titulo": "DECRETO REAL Nº 32/2026",
+    "ementa": "Institui o Calendário Real do Reino Martyniano, consolida os Feriados Nacionais, Datas Comemorativas, Datas Temáticas, Pontos Facultativos e Expedientes em Meio-Período, atualiza e recepciona a Lei Nacional nº 11/2025, define o significado cívico e histórico de cada efeméride e dá outras providências.",
+    "data": "27/12/2026",
+    "sha256": "bf33cd44c5fd3bd8a07d6294c13cb24b9380d786bce1d780c98490e5cd4c9f2c",
+    "pagina": "DR.32.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.32.2026.md",
+    "preparado_em": "2026-12-27T18:14:06",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 32/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-27T18:14:06",
+    "assinatura_numero": "28/2026"
   }
 ]

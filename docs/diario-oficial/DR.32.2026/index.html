@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>DECRETO REAL Nº 32/2026 — Diário Oficial do Reino Martyniano</title>
+<style>
+  /* ══ AS FONTES DO PADRÃO DOCUMENTAL (servidas localmente, sem CDN) ══ */
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond.ttf') format('truetype');
+    font-weight:400 700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond-Italic.ttf') format('truetype');
+    font-weight:400 700; font-style:italic; font-display:swap;
+  }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('/static/fontes/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight:400 900; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    /* PADRÃO DOCUMENTAL DO REINO MARTYNIANO — v2.0 (19/10/2026) */
+    --papel:#ffffff;
+    --tinta:#1c1a18;
+    --ouro:#b08d42;
+    --ouro-escuro:#8a6a1e;
+    --azul:#10213a;
+    --marrom:#4a3d28;
+    --carvao:#2a2116;
+    --cinza-assinatura:#6b5a3e;
+    --cinza-pagina:#8a7a5c;
+
+    --site-fundo:#070d1c;
+    --site-texto:#f0f4fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--site-fundo);color:var(--site-texto);
+       font-family:'EB Garamond',Georgia,serif;padding:0 0 70px}
+
+  /* ── A FOLHA DO ATO ─────────────────────────────────────── */
+  .folha-ato{
+    max-width:880px;
+    margin:44px auto 0;
+    background:var(--papel);
+    border-radius:3px;
+    box-shadow:0 3px 26px rgba(0,0,0,.35);
+    padding:56px 68px 64px;
+    color:var(--tinta);
+    hyphens:none;
+    -webkit-hyphens:none;
+    text-align:left;
+  }
+  .folha-ato .filete{
+    height:1px;
+    background:var(--ouro);
+    opacity:.55;
+    margin:0 auto 34px;
+    max-width:760px;
+  }
+
+  /* ── CABEÇA DO ATO ──────────────────────────────────────── */
+  .cabeca-ato{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  /* brasão sem quadro, no alto, centralizado */
+  .cabeca-ato .brasao-ato{
+    width:118px; height:104px;
+    object-fit:contain;
+    display:block; margin:0 auto 22px;
+  }
+  /* país em versaletes espaçados */
+  .cabeca-ato .pais{
+    font-size:13px; font-weight:700;
+    letter-spacing:5px; text-transform:uppercase;
+    color:var(--azul); margin:0 0 12px;
+  }
+  /* tipo de ato em Playfair */
+  .cabeca-ato .tipo-ato{
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700; line-height:1.15;
+    color:var(--azul); margin:0 0 6px;
+    letter-spacing:1px;
+  }
+  /* número em ouro */
+  .cabeca-ato .numero-ato{
+    font-size:13px; font-weight:700;
+    letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--ouro-escuro); margin:0 0 34px;
+  }
+  /* ementa centralizada (regular, como no PDF) */
+  .cabeca-ato .ementa{
+    font-size:15px; line-height:1.65;
+    color:var(--carvao); margin:0 auto; max-width:640px;
+  }
+
+  /* ── BLOCO DE APROVAÇÃO (opcional) ──────────────────────── */
+  .aprovacao{
+    margin:0 0 38px;
+    border-top:1px solid var(--ouro);
+    border-bottom:1px solid var(--ouro);
+  }
+  .aprovacao-linha{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:10px 4px; font-size:13.5px; line-height:1.5;
+  }
+  .aprovacao-linha .casa{color:var(--marrom)}
+  .aprovacao-linha .data{color:var(--azul); font-weight:700; letter-spacing:.4px}
+
+  /* ── CORPO ──────────────────────────────────────────────── */
+  .corpo-ato p{
+    font-size:15.5px; line-height:1.9;
+    margin:0 0 16px;
+    text-align:left;
+    hyphens:none;
+    -webkit-hyphens:none;
+  }
+  /* proclamação ("P R O M U L G A M O S :") */
+  .corpo-ato p.proclamacao{
+    margin:6px 0 16px;
+    font-weight:700;
+  }
+  /* fecho ("Registre-se..." / "O Rei o deseja.") */
+  .corpo-ato p.fecho{
+    text-align:center;
+    font-weight:700;
+    margin:22px 0 0;
+  }
+  /* incisos (I, II, III...) — recuados, como no PDF */
+  .corpo-ato p.inciso{
+    padding-left:32px;
+    margin:0 0 8px;
+  }
+  /* parágrafos (§ 1°, Parágrafo único) — recuados */
+  .corpo-ato p.paragrafo{
+    padding-left:20px;
+  }
+  /* títulos — TÍTULO I, II... */
+  .corpo-ato h2{
+    font-family:'Playfair Display',serif;
+    font-size:18px; font-weight:700; color:var(--ouro-escuro);
+    text-align:center; letter-spacing:.5px;
+    margin:40px 0 16px; line-height:1.35;
+  }
+  /* capítulos — CAPÍTULO I, II... */
+  .corpo-ato h3{
+    font-size:13px; font-weight:700; letter-spacing:1.8px;
+    text-transform:uppercase; color:var(--marrom);
+    margin:28px 0 12px; text-align:center; line-height:1.45;
+  }
+  /* número de artigo em destaque */
+  .corpo-ato p > strong:first-child{color:var(--carvao)}
+  .corpo-ato strong{color:var(--carvao)}
+  .corpo-ato hr{
+    border:0; border-top:1px solid var(--ouro);
+    opacity:.4; margin:34px 0;
+  }
+  /* tabela do anexo (relação de atos recepcionados) */
+  .corpo-ato table.anexo-tabela{
+    width:100%; border-collapse:collapse; margin:6px 0 22px;
+    font-size:12.5px; line-height:1.55; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th,
+  .corpo-ato table.anexo-tabela td{
+    border:1px solid var(--ouro); padding:6px 8px; vertical-align:top; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th{
+    background:#faf6ec; color:var(--ouro-escuro); font-weight:700;
+    letter-spacing:.4px; font-size:11px; text-transform:uppercase;
+  }
+  .corpo-ato table.anexo-tabela td{ color:var(--tinta); }
+
+  /* ── LINK DO PDF DE ARQUIVO ─────────────────────────────── */
+  .baixar-pdf{
+    margin:28px 0 6px; text-align:center; font-size:13px; letter-spacing:.5px;
+  }
+  .baixar-pdf a{
+    color:var(--ouro-escuro, #8a6a1e); text-decoration:none;
+    border-bottom:1px solid rgba(138,106,30,.45); padding-bottom:2px;
+  }
+  .baixar-pdf a:hover{ border-bottom-color:#8a6a1e; }
+
+  /* ── FECHO / ASSINATURA / CHANCELA / CÓDIGO ─────────────── */
+  .fecho-ato{
+    margin-top:54px;
+    text-align:center;
+  }
+  .fecho-ato .cifra{
+    width:88px; height:88px; object-fit:contain;
+    display:block; margin:0 auto 18px;
+  }
+  .fecho-ato .assinatura-imagem{
+    width:230px; height:138px; object-fit:contain;
+    display:block; margin:0 auto 6px;
+  }
+  .fecho-ato .nome{
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:700; color:var(--azul);
+    margin:0 0 4px;
+  }
+  .fecho-ato .cargo{
+    font-size:13px; color:var(--marrom); margin:0 0 22px;
+  }
+  .fecho-ato .assinatura-digital{
+    font-size:12px; line-height:1.7;
+    color:var(--cinza-assinatura); margin:0 0 44px;
+  }
+  .fecho-ato .chancela{
+    width:120px; height:120px; object-fit:contain;
+    display:block; margin:0 auto 10px;
+  }
+  .fecho-ato .rotulo-chancela{
+    font-size:10px; font-weight:700; letter-spacing:2.6px;
+    text-transform:uppercase; color:var(--ouro-escuro);
+    margin:0 0 34px;
+  }
+  .fecho-ato .codigo-barras{
+    display:block; margin:0 auto;
+  }
+  .fecho-ato .codigo-numero{
+    font-size:11px; letter-spacing:2px;
+    color:var(--azul); margin:12px 0 30px;
+    font-family:'EB Garamond',Georgia,serif;
+  }
+  .fecho-ato .registro{
+    font-size:11px; line-height:1.7;
+    color:var(--cinza-assinatura);
+  }
+
+  @media (max-width:760px){
+    .folha-ato{padding:32px 22px 38px; margin-top:22px}
+    .cabeca-ato .tipo-ato{font-size:24px}
+    .corpo-ato p{font-size:14.5px; line-height:1.8}
+    .fecho-ato .assinatura-imagem{width:190px; height:114px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ A FOLHA DO ATO ══════════════ -->
+<div class="folha-ato">
+
+  <div class="filete"></div>
+
+  <!-- CABEÇA -->
+  <header class="cabeca-ato">
+    <img class="brasao-ato" src="../../static/brasao_transparente.png" alt="Brasão de Armas Soberano do Reino Martyniano">
+    <p class="pais">REINO MARTYNIANO</p>
+    <h1 class="tipo-ato">Decreto Real</h1>
+    <p class="numero-ato">Nº 32/2026</p>
+    <p class="ementa">Institui o Calendário Real do Reino Martyniano, consolida os Feriados Nacionais, Datas Comemorativas, Datas Temáticas, Pontos Facultativos e Expedientes em Meio-Período, atualiza e recepciona a Lei Nacional nº 11/2025, define o significado cívico e histórico de cada efeméride e dá outras providências.</p>
+  </header>
+
+  
+
+  <!-- CORPO -->
+  <div class="corpo-ato">
+<h1>DECRETO REAL Nº 32/2026</h1>
+<p>Institui o Calendário Real do Reino Martyniano, consolida os Feriados Nacionais, Datas Comemorativas, Datas Temáticas, Pontos Facultativos e Expedientes em Meio-Período, atualiza e recepciona a Lei Nacional nº 11/2025, define o significado cívico e histórico de cada efeméride e dá outras providências.</p>
+<p>Nós, Kauan Martynius Rex I, Sua Majestade Real, o Rei Martyniano, pela Graça de Javé Todo-Poderoso e pela vontade do Povo Martyniano, no uso das atribuições que nos confere a Constituição do Reino Martyniano e tendo em vista o disposto no Ato Legislativo nº 06/2026,</p>
+<p>CONSIDERANDO a necessidade de instituir o Calendário Real como instrumento oficial unificado das efemérides cívicas, históricas, culturais e administrativas do Reino Martyniano em conformidade com a nomenclatura da Reforma Institucional de 2026;</p>
+<p>CONSIDERANDO a conveniência de unificar no dia 25 de março a celebração magna das vitórias obtidas na Primeira e na Segunda Guerra Patriótica, preservando o feriado de 10 de dezembro como marco da memória e da paz patriótica;</p>
+<p>CONSIDERANDO a importância de conferir denominação solene às celebrações populares de fevereiro, instituir data móvel acompanhando o período tradicional do Carnaval e registrar expressamente o significado de cada efeméride nacional,</p>
+<p>DECRETAMOS:</p>
+<p>CAPÍTULO I - DO CALENDÁRIO REAL E DAS DISPOSIÇÕES PRELIMINARES</p>
+<p>Art. 1º Fica instituído o Calendário Real do Reino Martyniano, destinado a disciplinar os feriados nacionais, as datas comemorativas, as datas temáticas, os pontos facultativos e os dias de funcionamento em meio-período, com o propósito de preservar a memória histórica, fortalecer a identidade nacional e organizar o expediente dos Ofícios públicos e das atividades privadas.</p>
+<p>CAPÍTULO II - DOS FERIADOS NACIONAIS E SEUS SIGNIFICADOS</p>
+<p>Art. 2º São feriados nacionais integrantes do Calendário Real, com suspensão obrigatória das atividades não essenciais e funcionamento dos serviços essenciais em regime de plantão nos termos do Decreto Real nº 29/2026:
+I - 1º de janeiro — Confraternização Universal: celebra a abertura do ano civil, a renovação dos votos de concórdia entre os povos e o início do novo ciclo administrativo do Reino;
+II - 22 de janeiro — Confraternização de Lealdade à Coroa e à Pátria: reafirma solenemente o vínculo de fidelidade cívica, institucional e patriótica entre o Povo Martyniano e a Soberania da Coroa;
+III - 13 de fevereiro — Festival do Júbilo Popular: celebra a alegria cívica, as expressões culturais e a confraternização social do Povo Martyniano, substituindo oficialmente a antiga denominação constante da Lei Nacional nº 11/2025;
+IV - Terça-feira de Carnaval (data móvel) — Festa da Folia Cívica e Cultural: feriado nacional móvel que acompanha o calendário tradicional do Carnaval, dedicado ao lazer popular, às manifestações artísticas e ao convívio comunitário;
+V - 11 de março — Aniversário do Soberano: celebra o natalício de Sua Majestade Real, o Rei Martyniano, em honra à chefia suprema do Estado e à continuidade dinástica;
+VI - 25 de março — Grande Dia da Vitória: celebração magna do triunfo histórico, da soberania e da resistência nacional na Primeira e na Segunda Guerra Patriótica;
+VII - 31 de março — Aniversário do Patriarcado Fundador: rende homenagem às raízes históricas, aos valores fundacionais e aos pilares institucionais que deram origem à nação martyniana;
+VIII - 1º de maio — Dia Nacional dos Trabalhadores: reconhece o valor do labor, a dedicação produtiva, os ofícios públicos e privados e a dignidade de todos os que edificam o Reino;
+IX - 6 de maio — Confraternização da Irmandade dos Povos: celebra a cooperação diplomática, a amizade entre nações e a solidariedade fraterna entre os povos;
+X - 23 e 24 de junho — Festival do Fogo: celebra as festividades tradicionais de meio de ano, o simbolismo da luz, a partilha comunitária e a preservação dos costumes populares;
+XI - 14 de agosto — Aniversário de Fundação do Reino Martyniano e do Reinado: data magna de celebração da instituição soberana do Estado e da continuidade do Reinado;
+XII - 12 de outubro — Dia Nacional da Juventude: dedica-se às novas gerações, à formação cívica, ao desenvolvimento intelectual e ao protagonismo juvenil no Reino Martyniano;
+XIII - 10 de dezembro — Dia da Memória e da Paz Patriótica: preserva a memória histórica do desfecho da Primeira Guerra Patriótica, honra os feitos do passado e consagra a paz duradoura no Reino;
+XIV - 25 de dezembro — Dia de Ação de Graças: consagra a gratidão solene a Javé Todo-Poderoso pelas bênçãos, conquistas e proteção concedidas ao Reino, integrado ao recesso institucional dos dias 24 e 25 de dezembro disciplinado pelo Decreto Real nº 29/2026;
+XV - 31 de dezembro — Confraternização Universal de Encerramento: marca o fechamento do exercício anual, o balanço das realizações nacionais e a preparação cívica para o ano vindouro.</p>
+<p>CAPÍTULO III - DAS DATAS COMEMORATIVAS E TEMÁTICAS</p>
+<p>Art. 3º É data comemorativa oficial do Calendário Real, sem suspensão obrigatória de expediente, destinada a celebrações e homenagens cívicas:
+I - 19 de janeiro — Dia do Amigo: exalta os laços de amizade, a lealdade pessoal e a fraternidade entre os cidadãos do Reino.</p>
+<p>Art. 4º São datas temáticas oficiais do Calendário Real, sem suspensão obrigatória de expediente, dedicadas à conscientização pública e à reflexão sobre causas sociais e humanitárias:
+I - 14 de março — Dia da Neurodiversidade: promove o respeito, a compreensão científica e a valorização das diferentes formas de funcionamento neurológico humano;
+II - 2 de abril — Dia Internacional do Autismo: dedica-se à conscientização social, à inclusão plena e à defesa da dignidade das pessoas no espectro autista;
+III - 7 de dezembro — Dia da Liberdade dos Povos: fomenta a reflexão cívica sobre a autodeterminação, a justiça e a liberdade das nações e dos indivíduos.</p>
+<p>CAPÍTULO IV - DOS PONTOS FACULTATIVOS E DO MEIO-PERÍODO</p>
+<p>Art. 5º Ficam estabelecidos os seguintes pontos facultativos no âmbito da Administração da Coroa de Estado:
+I - 10 e 11 de fevereiro: dias preparatórios em alusão ao Festival do Júbilo Popular;
+II - Segunda-feira imediatamente anterior à Terça-feira de Carnaval (data móvel): recesso preparatório que acompanha a Festa da Folia Cívica e Cultural;
+III - 13 de agosto: véspera preparatória em alusão ao Aniversário de Fundação do Reino Martyniano e do Reinado.</p>
+<p>Art. 6º O expediente dos Ofícios e órgãos públicos funcionará em regime de meio-período nas seguintes datas:
+I - 12 de fevereiro: véspera imediata do Festival do Júbilo Popular;
+II - Quarta-feira de Cinzas (data móvel, com início de expediente a partir das 12h00): retomada gradual das atividades após a Festa da Folia Cívica e Cultural;
+III - 30 de dezembro: véspera do encerramento anual da Confraternização Universal.</p>
+<p>CAPÍTULO V - DOS JUBILEUS E DISPOSIÇÕES FINAIS</p>
+<p>Art. 7º Os jubileus reais serão instituídos por Decreto Real específico, conforme os marcos de reinado do Monarca, podendo ser designados como feriados extraordinários ou celebrações públicas solenes.</p>
+<p>Art. 8º Os feriados nacionais previstos no Calendário Real prevalecem sobre quaisquer feriados locais ou setoriais no âmbito do Reino Martyniano, vedada a sobreposição que contrarie o disposto neste instrumento.</p>
+<p>Art. 9º Fica recepcionada e consolidada nos termos deste Decreto a Lei Nacional nº 11/2025, adaptando-se suas disposições à nomenclatura oficial do Governo de Sua Majestade e revogando-se as disposições que conflitem com a presente redação a partir do início de vigência do Calendário Real.</p>
+<p>Art. 1º 0. Este Decreto Real entra em vigor na data de sua publicação no Diário Oficial do Reino Martyniano, produzindo plenos efeitos o Calendário Real ora instituído a partir de 1º de janeiro de 2027.</p>
+<p>Registre-se, Publique-se e Cumpra-se.
+O Rei o deseja.
+Distrito Real de Kauan-Grado, 27 de dezembro de 2026.</p>
+  </div>
+
+  
+
+  <!-- FECHO -->
+  <footer class="fecho-ato">
+    <img class="cifra" src="../../static/cifra_real_transparente.png" alt="Cifra Real">
+    <img class="assinatura-imagem" src="../../static/assinatura_rei.png" alt="Assinatura de Sua Majestade">
+    <p class="nome">Kauan Martynius Rex I</p>
+    <p class="cargo">Sua Majestade Real, o Rei Martyniano</p>
+    <p class="assinatura-digital">Assinado digitalmente em 27 de dezembro de 2026, em Kauan-Grado<br>Código de autenticação DR322026RBF33CD44C5<br>SHA-256 bf33cd44c5fd3bd8a07d6294c13cb24b…</p>
+    <img class="chancela" src="../../static/chancela_coroa_martyniano.png" alt="Chancela da Coroa">
+    <p class="rotulo-chancela">Chancela da Coroa</p>
+    <svg class="codigo-barras" viewBox="0 0 253.000 48" width="253.000" height="48" role="img" aria-label="Codigo de barras DR322026RBF33CD44C5" xmlns="http://www.w3.org/2000/svg"><rect x="10.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="13.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="16.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="21.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="23.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="28.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="32.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="37.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="39.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="43.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="45.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="49.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="54.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="59.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="62.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="65.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="69.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="72.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="76.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="81.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="84.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="87.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="89.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="94.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="98.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="103.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="105.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="109.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="113.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="115.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="120.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="124.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="129.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="131.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="135.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="137.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="142.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="146.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="148.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="153.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="157.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="161.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="164.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="166.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="171.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="175.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="179.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="182.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="186.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="190.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="193.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="197.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="201.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="205.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="208.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="211.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="216.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="219.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="222.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="227.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="230.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="235.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="239.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="241.000" y="0" width="2.000" height="48" fill="#1c1a18"/></svg>
+    <p class="codigo-numero">DR322026RBF33CD44C5</p>
+    <p class="registro">Registrado no Soberano Cartório Nacional do Reino Martyniano · Fé pública · Designador DR.32.2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
