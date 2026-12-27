@@ -307,5 +307,22 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-24T15:54:57",
     "assinatura_numero": "24/2026"
+  },
+  {
+    "designador": "DR.31.2026",
+    "titulo": "DECRETO REAL Nº 31/2026",
+    "ementa": "Regulamenta o Ato Legislativo nº 09/2026, estabelece o cronograma de transição e instalação dos Carabineiros de Sua Majestade (CSM), fixa as competências funcionais de sua escala hierárquica, disciplina a harmonização administrativa com os órgãos do Reino e dá outras providências.",
+    "data": "27/12/2026",
+    "sha256": "b166f555df9319ffb91f116ab9fc332fed3951531b088cc4347396af2eea0406",
+    "pagina": "DR.31.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.31.2026.md",
+    "preparado_em": "2026-12-27T17:57:50",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 31/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-27T17:57:50",
+    "assinatura_numero": "26/2026"
   }
 ]
