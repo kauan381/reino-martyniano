@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>DECRETO REAL Nº 33/2026 — Diário Oficial do Reino Martyniano</title>
+<style>
+  /* ══ AS FONTES DO PADRÃO DOCUMENTAL (servidas localmente, sem CDN) ══ */
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond.ttf') format('truetype');
+    font-weight:400 700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'EB Garamond';
+    src:url('/static/fontes/EBGaramond-Italic.ttf') format('truetype');
+    font-weight:400 700; font-style:italic; font-display:swap;
+  }
+  @font-face{
+    font-family:'Playfair Display';
+    src:url('/static/fontes/PlayfairDisplay-Variable.ttf') format('truetype');
+    font-weight:400 900; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    /* PADRÃO DOCUMENTAL DO REINO MARTYNIANO — v2.0 (19/10/2026) */
+    --papel:#ffffff;
+    --tinta:#1c1a18;
+    --ouro:#b08d42;
+    --ouro-escuro:#8a6a1e;
+    --azul:#10213a;
+    --marrom:#4a3d28;
+    --carvao:#2a2116;
+    --cinza-assinatura:#6b5a3e;
+    --cinza-pagina:#8a7a5c;
+
+    --site-fundo:#070d1c;
+    --site-texto:#f0f4fb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--site-fundo);color:var(--site-texto);
+       font-family:'EB Garamond',Georgia,serif;padding:0 0 70px}
+
+  /* ── A FOLHA DO ATO ─────────────────────────────────────── */
+  .folha-ato{
+    max-width:880px;
+    margin:44px auto 0;
+    background:var(--papel);
+    border-radius:3px;
+    box-shadow:0 3px 26px rgba(0,0,0,.35);
+    padding:56px 68px 64px;
+    color:var(--tinta);
+    hyphens:none;
+    -webkit-hyphens:none;
+    text-align:left;
+  }
+  .folha-ato .filete{
+    height:1px;
+    background:var(--ouro);
+    opacity:.55;
+    margin:0 auto 34px;
+    max-width:760px;
+  }
+
+  /* ── CABEÇA DO ATO ──────────────────────────────────────── */
+  .cabeca-ato{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  /* brasão sem quadro, no alto, centralizado */
+  .cabeca-ato .brasao-ato{
+    width:118px; height:104px;
+    object-fit:contain;
+    display:block; margin:0 auto 22px;
+  }
+  /* país em versaletes espaçados */
+  .cabeca-ato .pais{
+    font-size:13px; font-weight:700;
+    letter-spacing:5px; text-transform:uppercase;
+    color:var(--azul); margin:0 0 12px;
+  }
+  /* tipo de ato em Playfair */
+  .cabeca-ato .tipo-ato{
+    font-family:'Playfair Display',serif;
+    font-size:34px; font-weight:700; line-height:1.15;
+    color:var(--azul); margin:0 0 6px;
+    letter-spacing:1px;
+  }
+  /* número em ouro */
+  .cabeca-ato .numero-ato{
+    font-size:13px; font-weight:700;
+    letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--ouro-escuro); margin:0 0 34px;
+  }
+  /* ementa centralizada (regular, como no PDF) */
+  .cabeca-ato .ementa{
+    font-size:15px; line-height:1.65;
+    color:var(--carvao); margin:0 auto; max-width:640px;
+  }
+
+  /* ── BLOCO DE APROVAÇÃO (opcional) ──────────────────────── */
+  .aprovacao{
+    margin:0 0 38px;
+    border-top:1px solid var(--ouro);
+    border-bottom:1px solid var(--ouro);
+  }
+  .aprovacao-linha{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:10px 4px; font-size:13.5px; line-height:1.5;
+  }
+  .aprovacao-linha .casa{color:var(--marrom)}
+  .aprovacao-linha .data{color:var(--azul); font-weight:700; letter-spacing:.4px}
+
+  /* ── CORPO ──────────────────────────────────────────────── */
+  .corpo-ato p{
+    font-size:15.5px; line-height:1.9;
+    margin:0 0 16px;
+    text-align:left;
+    hyphens:none;
+    -webkit-hyphens:none;
+  }
+  /* proclamação ("P R O M U L G A M O S :") */
+  .corpo-ato p.proclamacao{
+    margin:6px 0 16px;
+    font-weight:700;
+  }
+  /* fecho ("Registre-se..." / "O Rei o deseja.") */
+  .corpo-ato p.fecho{
+    text-align:center;
+    font-weight:700;
+    margin:22px 0 0;
+  }
+  /* incisos (I, II, III...) — recuados, como no PDF */
+  .corpo-ato p.inciso{
+    padding-left:32px;
+    margin:0 0 8px;
+  }
+  /* parágrafos (§ 1°, Parágrafo único) — recuados */
+  .corpo-ato p.paragrafo{
+    padding-left:20px;
+  }
+  /* títulos — TÍTULO I, II... */
+  .corpo-ato h2{
+    font-family:'Playfair Display',serif;
+    font-size:18px; font-weight:700; color:var(--ouro-escuro);
+    text-align:center; letter-spacing:.5px;
+    margin:40px 0 16px; line-height:1.35;
+  }
+  /* capítulos — CAPÍTULO I, II... */
+  .corpo-ato h3{
+    font-size:13px; font-weight:700; letter-spacing:1.8px;
+    text-transform:uppercase; color:var(--marrom);
+    margin:28px 0 12px; text-align:center; line-height:1.45;
+  }
+  /* número de artigo em destaque */
+  .corpo-ato p > strong:first-child{color:var(--carvao)}
+  .corpo-ato strong{color:var(--carvao)}
+  .corpo-ato hr{
+    border:0; border-top:1px solid var(--ouro);
+    opacity:.4; margin:34px 0;
+  }
+  /* tabela do anexo (relação de atos recepcionados) */
+  .corpo-ato table.anexo-tabela{
+    width:100%; border-collapse:collapse; margin:6px 0 22px;
+    font-size:12.5px; line-height:1.55; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th,
+  .corpo-ato table.anexo-tabela td{
+    border:1px solid var(--ouro); padding:6px 8px; vertical-align:top; text-align:left;
+  }
+  .corpo-ato table.anexo-tabela th{
+    background:#faf6ec; color:var(--ouro-escuro); font-weight:700;
+    letter-spacing:.4px; font-size:11px; text-transform:uppercase;
+  }
+  .corpo-ato table.anexo-tabela td{ color:var(--tinta); }
+
+  /* ── LINK DO PDF DE ARQUIVO ─────────────────────────────── */
+  .baixar-pdf{
+    margin:28px 0 6px; text-align:center; font-size:13px; letter-spacing:.5px;
+  }
+  .baixar-pdf a{
+    color:var(--ouro-escuro, #8a6a1e); text-decoration:none;
+    border-bottom:1px solid rgba(138,106,30,.45); padding-bottom:2px;
+  }
+  .baixar-pdf a:hover{ border-bottom-color:#8a6a1e; }
+
+  /* ── FECHO / ASSINATURA / CHANCELA / CÓDIGO ─────────────── */
+  .fecho-ato{
+    margin-top:54px;
+    text-align:center;
+  }
+  .fecho-ato .cifra{
+    width:88px; height:88px; object-fit:contain;
+    display:block; margin:0 auto 18px;
+  }
+  .fecho-ato .assinatura-imagem{
+    width:230px; height:138px; object-fit:contain;
+    display:block; margin:0 auto 6px;
+  }
+  .fecho-ato .nome{
+    font-family:'Playfair Display',serif;
+    font-size:24px; font-weight:700; color:var(--azul);
+    margin:0 0 4px;
+  }
+  .fecho-ato .cargo{
+    font-size:13px; color:var(--marrom); margin:0 0 22px;
+  }
+  .fecho-ato .assinatura-digital{
+    font-size:12px; line-height:1.7;
+    color:var(--cinza-assinatura); margin:0 0 44px;
+  }
+  .fecho-ato .chancela{
+    width:120px; height:120px; object-fit:contain;
+    display:block; margin:0 auto 10px;
+  }
+  .fecho-ato .rotulo-chancela{
+    font-size:10px; font-weight:700; letter-spacing:2.6px;
+    text-transform:uppercase; color:var(--ouro-escuro);
+    margin:0 0 34px;
+  }
+  .fecho-ato .codigo-barras{
+    display:block; margin:0 auto;
+  }
+  .fecho-ato .codigo-numero{
+    font-size:11px; letter-spacing:2px;
+    color:var(--azul); margin:12px 0 30px;
+    font-family:'EB Garamond',Georgia,serif;
+  }
+  .fecho-ato .registro{
+    font-size:11px; line-height:1.7;
+    color:var(--cinza-assinatura);
+  }
+
+  @media (max-width:760px){
+    .folha-ato{padding:32px 22px 38px; margin-top:22px}
+    .cabeca-ato .tipo-ato{font-size:24px}
+    .corpo-ato p{font-size:14.5px; line-height:1.8}
+    .fecho-ato .assinatura-imagem{width:190px; height:114px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ A FOLHA DO ATO ══════════════ -->
+<div class="folha-ato">
+
+  <div class="filete"></div>
+
+  <!-- CABEÇA -->
+  <header class="cabeca-ato">
+    <img class="brasao-ato" src="../../static/brasao_transparente.png" alt="Brasão de Armas Soberano do Reino Martyniano">
+    <p class="pais">REINO MARTYNIANO</p>
+    <h1 class="tipo-ato">Decreto Real</h1>
+    <p class="numero-ato">Nº 33/2026</p>
+    <p class="ementa">Dispõe sobre o saneamento normativo do Programa de Recepção instituído pelo Ato Legislativo nº 06/2026, declara a revogação por caducidade das normas absorvidas pela Constituição e pela Reforma Institucional de 2026, consagra peças fundacionais como Patrimônio Histórico e Cultural do Reino Martyniano, estabelece regime de Sigilo de Estado para certidões e atos individuais de cidadania e dá outras providências.</p>
+  </header>
+
+  
+
+  <!-- CORPO -->
+  <div class="corpo-ato">
+<h1>DECRETO REAL Nº 33/2026</h1>
+<p>Dispõe sobre o saneamento normativo do Programa de Recepção instituído pelo Ato Legislativo nº 06/2026, declara a revogação por caducidade das normas absorvidas pela Constituição e pela Reforma Institucional de 2026, consagra peças fundacionais como Patrimônio Histórico e Cultural do Reino Martyniano, estabelece regime de Sigilo de Estado para certidões e atos individuais de cidadania e dá outras providências.</p>
+<p>Nós, Kauan Martynius Rex I, Sua Majestade Real, o Rei Martyniano, pela Graça de Javé Todo-Poderoso e pela vontade do Povo Martyniano, no uso das atribuições que nos confere a Constituição do Reino Martyniano e tendo em vista o disposto no Ato Legislativo nº 06/2026,</p>
+<p>CONSIDERANDO a necessidade de concluir o levantamento de saneamento do ordenamento jurídico anterior à Reforma Institucional de 2026, distinguindo com rigor técnico as normas revogadas por caducidade, as peças de valor histórico-cultural e os atos ainda sujeitos a posterior recepção funcional;</p>
+<p>CONSIDERANDO o dever da Coroa de preservar a memória institucional, dinástica e fundacional do Reino Martyniano sem gerar conflito normativo com a ordem constitucional vigente;</p>
+<p>CONSIDERANDO o dever de proteção à privacidade individual e de resguardo administrativo sobre registros civis, certidões de cidadania e atos de revogação emitidos no âmbito do Estado,</p>
+<p>DECRETAMOS:</p>
+<p>CAPÍTULO I - DA REVOGAÇÃO POR CADUCIDADE E ABSORÇÃO NORMATIVA</p>
+<p>Art. 1º Ficam declarados formalmente revogados por caducidade e integral absorção pela Constituição do Reino Martyniano e pela Reforma Institucional de 2026 os seguintes atos e instrumentos anteriores:
+I - Atos Constitucionais da fase de transição: Ato Constitucional nº 01/2025 (AC.01.2025), Ato Constitucional nº 02/2025 (AC.02.2025), Ato Constitucional nº 03/2025 (AC.03.2025), Ato Constitucional nº 04/2025 (AC.04.2025), Ato Constitucional nº 05/2025 (AC.05.2025), Ato Constitucional nº 06/2025 (AC.06.2025) e Ato Constitucional nº 07/2025 (AC.07.2025);
+II - Leis Nacionais de estrutura orgânica regencial absorvidas: Lei Nacional nº 05/2025 (LN.05.2025 — Diário Oficial da Autoridade Regencial de Origem), Lei Nacional nº 06/2025 (LN.06.2025 — Gabinete do Reino) e Lei Nacional nº 12/2025 (LN.12.2025 — Soberano Cartório Nacional);
+III - Diretivas Regenciais e Ordens Executivas superadas: Ordem Executiva Regencial nº 04/2025 (OER.04.2025), Ordem Executiva Regencial nº 05/2025 (OER.05.2025), Diretiva Regencial nº 01/2025 (DR.01.2025), Diretiva Regencial nº 04/2025 (DR.04.2025), Diretiva Regencial nº 07/2025 (DR.07.2025), Diretiva Regencial nº 09/2025 (DR.09.2025), Diretiva Regencial nº 12/2025 (DR.12.2025), Diretiva Regencial nº 13/2025 (DR.13.2025) e Diretiva Regencial nº 14/2025 (DR.14.2025);
+IV - Instrumentos episódicos, preparatórios e manuais superados: Pauta da Reunião Classificada do Gabinete (PAUTA.31OUT), Proposta de Mudança na Organização do Estado (PROP.ORG), Comunicado de Paralisação Econômica (COM.07.03), Carta Aberta nº 01/2025 (CARTA.ABERTA.01), Publicação de Inquéritos e Penas Decretadas (INQ.PENAS) e Manual de Redação da Autoridade Regencial de Origem (MANUAL.ARO).</p>
+<p>Art. 2º A declaração de caducidade prevista no Art. 1º possui caráter declaratório e saneador, preservando-se a validade dos atos jurídicos perfeitos praticados durante a respectiva vigência originária.</p>
+<p>CAPÍTULO II - DO PATRIMÔNIO HISTÓRICO E CULTURAL DO REINO</p>
+<p>Art. 3º Ficam consagrados como Patrimônio Histórico e Cultural do Reino Martyniano, destituídos de eficácia normativa vigente, porém preservados em caráter perpétuo nos anais oficiais do Estado pela sua relevância fundacional, dinástica, doutrinária e diplomática, os seguintes documentos:
+I - Manifesto de Fundação do Reino (FUND.01);
+II - Carta de Fundação e Reconhecimento da Casa Real de Martynia (FUND.02);
+III - Anúncio do Selo Comemorativo do Jubileu de Zinco (FUND.03);
+IV - Carta de Concessão Real nº 01/2025 — Título Honorífico Póstumo de Rainha a Celina Regina I (CCR.01.2025);
+V - Soberano Ato do Rei nº 01/2025 (SA.01.2025) e Soberano Ato do Rei nº 02/2025 (SA.02.2025);
+VI - Código Javenista 2026 (CJ.2026), mantido exclusivamente como acervo doutrinário-cultural;
+VII - Mensagem Microimperial Alemã (DIP.MICROALEMA), preservada no arquivo histórico diplomático.</p>
+<p>Art. 4º Caberá ao Arquivo Histórico da Coroa e à Autoridade Real de Registros e Fé Pública manter catalogadas as peças arroladas no Art. 3º com a identificação expressa de Acervo Histórico e Cultural.</p>
+<p>CAPÍTULO III - DO SIGILO DE ESTADO SOBRE REGISTROS DE CIDADANIA</p>
+<p>Art. 5º Ficam classificados sob regime de Sigilo de Estado, por razões de proteção à privacidade individual e segurança cadastral, todas as certidões de cidadania, termos de naturalização, atos de cassação ou revogação de cidadania e respectivos processos individuais, abrangendo expressamente os registros históricos identificados como CERT.ALOBN e REV.TIAGO, bem como quaisquer assentamentos congêneres anteriores ou futuros.</p>
+<p>Art. 6º Os documentos abrangidos pelo Art. 5º ficam sob custódia reservada da Autoridade Real de Registros e Fé Pública e do Gabinete de Governança de Sua Majestade, vedada sua exibição pública irrestrita em portais abertos, permitida a emissão de certidão ou confirmação de autenticidade apenas mediante requerimento do próprio titular ou autorização expressa de Sua Majestade Real.</p>
+<p>CAPÍTULO IV - DAS DISPOSIÇÕES TRANSITÓRIAS E FINAIS</p>
+<p>Art. 7º As normas ordinárias, simbólicas, penais, econômicas, trabalhistas, digitais e diplomáticas anteriores à Reforma Institucional de 2026 não abrangidas pelos Capítulos I, II e III deste Decreto permanecerão sob análise de recepção funcional, a ser disciplinada oportunamente por atos específicos.</p>
+<p>Art. 8º Este Decreto Real entra em vigor na data de sua publicação no Diário Oficial do Reino Martyniano.</p>
+<p>Registre-se, Publique-se e Cumpra-se.
+O Rei o deseja.
+Distrito Real de Kauan-Grado, 27 de dezembro de 2026.</p>
+  </div>
+
+  
+
+  <!-- FECHO -->
+  <footer class="fecho-ato">
+    <img class="cifra" src="../../static/cifra_real_transparente.png" alt="Cifra Real">
+    <img class="assinatura-imagem" src="../../static/assinatura_rei.png" alt="Assinatura de Sua Majestade">
+    <p class="nome">Kauan Martynius Rex I</p>
+    <p class="cargo">Sua Majestade Real, o Rei Martyniano</p>
+    <p class="assinatura-digital">Assinado digitalmente em 27 de dezembro de 2026, em Kauan-Grado<br>Código de autenticação DR332026R085AE3D34F<br>SHA-256 085ae3d34f1bc3858dfd38921a42af6f…</p>
+    <img class="chancela" src="../../static/chancela_coroa_martyniano.png" alt="Chancela da Coroa">
+    <p class="rotulo-chancela">Chancela da Coroa</p>
+    <svg class="codigo-barras" viewBox="0 0 253.000 48" width="253.000" height="48" role="img" aria-label="Codigo de barras DR332026R085AE3D34F" xmlns="http://www.w3.org/2000/svg"><rect x="10.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="13.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="16.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="21.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="23.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="28.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="32.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="37.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="39.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="43.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="45.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="49.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="54.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="56.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="60.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="65.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="69.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="72.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="76.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="81.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="84.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="87.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="89.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="94.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="98.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="103.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="105.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="109.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="112.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="116.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="120.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="124.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="127.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="131.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="134.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="139.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="142.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="144.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="148.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="153.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="157.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="160.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="164.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="168.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="170.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="175.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="177.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="182.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="186.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="190.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="192.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="197.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="201.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="204.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="208.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="212.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="217.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="219.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="222.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="225.000" y="0" width="4.000" height="48" fill="#1c1a18"/><rect x="230.000" y="0" width="2.000" height="48" fill="#1c1a18"/><rect x="235.000" y="0" width="3.000" height="48" fill="#1c1a18"/><rect x="239.000" y="0" width="1.000" height="48" fill="#1c1a18"/><rect x="241.000" y="0" width="2.000" height="48" fill="#1c1a18"/></svg>
+    <p class="codigo-numero">DR332026R085AE3D34F</p>
+    <p class="registro">Registrado no Soberano Cartório Nacional do Reino Martyniano · Fé pública · Designador DR.33.2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -341,5 +341,22 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-27T18:14:06",
     "assinatura_numero": "28/2026"
+  },
+  {
+    "designador": "DR.33.2026",
+    "titulo": "DECRETO REAL Nº 33/2026",
+    "ementa": "Dispõe sobre o saneamento normativo do Programa de Recepção instituído pelo Ato Legislativo nº 06/2026, declara a revogação por caducidade das normas absorvidas pela Constituição e pela Reforma Institucional de 2026, consagra peças fundacionais como Patrimônio Histórico e Cultural do Reino Martyniano, estabelece regime de Sigilo de Estado para certidões e atos individuais de cidadania e dá outras providências.",
+    "data": "27/12/2026",
+    "sha256": "085ae3d34f1bc3858dfd38921a42af6facae311032fc6faa2495af611718621b",
+    "pagina": "DR.33.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.33.2026.md",
+    "preparado_em": "2026-12-27T18:47:30",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 33/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-27T18:47:30",
+    "assinatura_numero": "29/2026"
   }
 ]
