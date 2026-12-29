@@ -130,6 +130,23 @@
     "assinatura_numero": "25/2026"
   },
   {
+    "designador": "AL.10.2026",
+    "titulo": "ATO LEGISLATIVO Nº 10/2026",
+    "ementa": "Dispõe sobre a organização territorial do Reino Martyniano sob o regime de Estado Unitário Centralizado; classifica as Províncias, as Unidades Administrativas Martynianas e as Terras da Coroa; institui as Dependências da Coroa Martyiana e o cargo de Governador-Geral de Custódia; revoga o Decreto-Lei nº 11.02/2026 e dá outras providências.",
+    "data": "29/12/2026",
+    "sha256": "d01b7c7287887c8a4df7c4ff3277ad21a0d80cfff0380ea818c48dc219676c83",
+    "pagina": "AL.10.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/AL.10.2026.md",
+    "preparado_em": "2026-12-29T17:03:07",
+    "publicado": true,
+    "categoria": "Ato Legislativo",
+    "nome": "Ato Legislativo n.º 10/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-29T17:03:07",
+    "assinatura_numero": "30/2026"
+  },
+  {
     "designador": "ATA.01.2026",
     "titulo": "ATA DE INSTALAÇÃO DA CÂMARA DOS COMUNS",
     "ementa": "Registra a sessão de instalação da Câmara dos Comuns das Cortes Martynianas, nos termos dos artigos 15 e 33 do Ato Legislativo nº 04/2026.",
