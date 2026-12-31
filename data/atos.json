@@ -375,5 +375,22 @@
     "estado": "sancionado",
     "publicado_em": "2026-12-27T18:47:30",
     "assinatura_numero": "29/2026"
+  },
+  {
+    "designador": "DR.34.2026",
+    "titulo": "DECRETO REAL Nº 34/2026",
+    "ementa": "Dispõe sobre o recesso institucional da Confraternização Universal no âmbito do Reino Martyniano, disciplina o funcionamento dos Serviços Essenciais e Não Essenciais nos termos dos Decretos Reais nº 29/2026 e nº 32/2026 e dá outras providências.",
+    "data": "31/12/2026",
+    "sha256": "fbe3ff7b21f2a3c3630aeec78523a8fe5a5859d3b1881fe9bae02c16cf07f3ab",
+    "pagina": "DR.34.2026.html",
+    "fonte": "/home/usuario/Projetos/palacio/dados/rascunhos/DR.34.2026.md",
+    "preparado_em": "2026-12-31T13:30:11",
+    "publicado": true,
+    "categoria": "Decreto Real",
+    "nome": "Decreto Real n.º 34/2026",
+    "ano": "2026",
+    "estado": "sancionado",
+    "publicado_em": "2026-12-31T13:30:11",
+    "assinatura_numero": "31/2026"
   }
 ]
